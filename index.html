@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha app · Manteniment del Taller</title>
+<meta name="claude:search" content="Web comercial de l'app de manteniment preventiu Manteniment del Taller (GMAO) en català, castellà, francès i anglès. Mostra les funcions amb captures de l'app, la comparació amb una GMAO al núvol, els preus de llicència, preguntes freqüents, el contacte i l'avís legal, amb un botó per baixar la versió de prova.">
+<meta name="description" content="App de manteniment preventiu (GMAO) per a tallers i plantes industrials. Funciona sense internet, en 4 idiomes, amb 11 gammes tècniques i normativa. Pagament únic, sense quota mensual.">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--navy:#1F3157;--navy2:#16243f;--amber:#F2A541;--rust:#B45309;--bg:light-dark(#FAF8F4,#10151f);--card:light-dark(#ffffff,#18202e);--ink:light-dark(#18212f,#e9edf3);--dim:light-dark(#4b5565,#a9b3c2);--line:light-dark(#dfe3e8,#2a3446);--soft:light-dark(#FDF1DF,#2a2116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:22px}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px}
+.btn.a{background:var(--amber);color:#1a1205}.btn.o{border-color:currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--navy2);color:#fff;border-bottom:3px solid var(--amber)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px "Space Grotesk",sans-serif;color:#fff;margin-right:auto}
+.logo i{width:38px;height:38px;border-radius:10px;background:var(--navy);display:grid;place-items:center;font-style:normal;color:var(--amber);font-size:26px;box-shadow:inset 0 0 0 1px #ffffff22}
+.logo b{color:var(--amber);font-weight:700}
+nav.m{display:flex;gap:18px;font-size:15px}nav.m a{text-decoration:none;opacity:.85}nav.m a:hover{opacity:1}
+.langs{display:flex;gap:2px;background:#ffffff14;border-radius:8px;padding:3px}
+.langs button{background:none;border:0;color:#fff;font:600 13px Inter,sans-serif;min-width:40px;min-height:34px;border-radius:6px;cursor:pointer;opacity:.75}
+.langs button[aria-pressed=true]{background:var(--amber);color:#1a1205;opacity:1}
+@media(max-width:860px){nav.m{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inici" aria-label="Alpha app"><i>α</i><span>Alpha <b>app</b></span></a>
+    <nav class="m"><a href="#funcions" data-t="nav1">Funcions</a><a href="#preus" data-t="nav2">Preus</a><a href="#preguntes" data-t="nav3">Preguntes</a><a href="#contacte" data-t="nav4">Contacte</a><a href="processos.html" data-t="nav5">Processos</a></nav>
+    <div class="langs" role="group" aria-label="Idioma">
+      <button data-l="ca" aria-pressed="true">CA</button><button data-l="es" aria-pressed="false">ES</button><button data-l="fr" aria-pressed="false">FR</button><button data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<style>@media(max-width:420px){header .wrap{flex-wrap:nowrap!important;gap:10px!important}header .logo{font-size:18px;gap:8px;white-space:nowrap}header .lang button,header [role=group] button{padding-inline:8px!important}}.sw{background:var(--navy2);border-bottom:1px solid #ffffff22}.sw .wrap{display:flex;gap:8px;padding-block:10px}.sw a{flex:0 1 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:600;line-height:1.25;padding:10px 14px;border-radius:10px;border:1px solid #ffffff33;display:flex;align-items:center}.sw a[aria-current]{background:#F2A541;color:#18212f;border-color:#F2A541}@media(max-width:600px){.sw a{flex:1 1 0;justify-content:center;text-align:center;padding:9px 8px}}</style>
+<div class="sw"><div class="wrap"><a href="./" aria-current="page" data-t="sw1">Manteniment del Taller</a><a href="processos.html" data-t="sw2">Processos de Mecanitzat</a></div></div>
+
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.5px}
+.hero p.l{font-size:19px;color:#dbe2ee;margin:20px 0 28px;max-width:34em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}.hero .btn.o{color:#fff}
+.hero small{display:block;margin-top:16px;color:#b9c4d6;font-size:14px}
+.shot{border-radius:12px;overflow:hidden;box-shadow:0 30px 70px #0007;border:1px solid #ffffff1f;background:#0d1117}
+.shot .bar{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#202837}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#ffffff33}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:36px}}
+</style>
+<section class="hero" id="inici">
+  <div class="wrap">
+    <div>
+      <h1 data-t="h1">Manteniment preventiu sense quota mensual</h1>
+      <p class="l" data-t="lead">L'app de manteniment (GMAO) per a tallers i plantes industrials petites i mitjanes. Funciona sense internet, en 4 idiomes, amb 11 gammes tècniques ja fetes.</p>
+      <div class="cta">
+        <a class="btn a dl" href="descarrega/manteniment-taller-prova.html" download="manteniment-taller-prova.html" data-t="cta1">Baixa la prova gratis</a>
+        <a class="btn o" href="#video" data-t="cta2">Mira el vídeo</a>
+      </div>
+      <small data-t="cta3">30 dies de prova amb totes les funcions. S'obre amb Chrome o Edge, a Windows, Mac o Linux.</small>
+    </div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img data-img="tauler" src="img/ca-tauler.jpg" width="1600" height="1000" alt="Tauler de l'app amb màquines, avisos i aturades"></div>
+  </div>
+</section>
+
+<style>
+.facts{background:var(--navy2);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.facts div{padding:22px 18px;border-left:1px solid #ffffff1a}.facts div:first-child{border-left:0}
+.facts b{display:block;font:700 20px "Space Grotesk",sans-serif;color:var(--amber)}
+.facts span{font-size:14.5px;color:#c9d2e0}
+@media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}}
+</style>
+<section class="facts">
+  <div class="wrap">
+    <div><b data-t="f1t">Sense internet</b><span data-t="f1">Un sol fitxer que s'obre al navegador.</span></div>
+    <div><b data-t="f2t">Pagament únic</b><span data-t="f2">Una llicència per empresa, tots els PC.</span></div>
+    <div><b data-t="f3t">11 gammes fetes</b><span data-t="f3">Tasques, criteris, seguretat i normativa.</span></div>
+    <div><b data-t="f4t">4 idiomes</b><span data-t="f4">Català, castellà, francès i anglès.</span></div>
+  </div>
+</section>
+
+<style>
+.feat{padding:80px 0 20px}
+.feat .intro{max-width:46em;margin-bottom:24px}.feat .intro p{color:var(--dim);font-size:18px;margin:14px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.row.r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.row.r .tx{order:2}
+.tx h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}.tx p{color:var(--dim);margin:0 0 14px}
+.tx ul{margin:0;padding:0;list-style:none}.tx li{padding:6px 0 6px 26px;position:relative}
+.tx li::before{content:"";position:absolute;left:2px;top:14px;width:12px;height:12px;border-radius:3px;background:var(--amber)}
+.pic{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px #0f1d3a1f;background:#fff}
+.phones{display:flex;gap:18px;justify-content:center}
+.phone{width:min(46%,250px);border-radius:30px;border:8px solid #0d1117;overflow:hidden;box-shadow:0 18px 40px #0f1d3a33;background:#0d1117}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.chips span{font-size:13.5px;padding:4px 10px;border-radius:20px;background:var(--soft);color:light-dark(#5a3500,#f4d6a8)}
+@media(max-width:900px){.row,.row.r{grid-template-columns:minmax(0,1fr);gap:24px}.row.r .tx{order:0}}
+</style>
+<section class="feat" id="funcions">
+  <div class="wrap">
+    <div class="intro"><h2 data-t="ft">Tot el que necessita un taller, sense complicacions</h2><p data-t="fs">Pensada per a equips de 1 a 5 tècnics que avui treballen amb paper o amb Excel.</p></div>
+
+    <div class="row">
+      <div class="tx"><h3 data-t="a1t">Gammes tècniques ja fetes</h3>
+        <p data-t="a1">Tries el tipus de màquina i l'app hi crea tots els programes: diari, setmanal, mensual, trimestral, semestral i anual. Cada tasca porta el seu criteri d'acceptació, el temps i el recanvi.</p>
+        <ul><li data-t="a1a">Fitxa de procediment llesta per imprimir, amb les normes de seguretat</li><li data-t="a1b">Avisos quan una revisió està a punt de tocar o ja s'ha passat</li><li data-t="a1c">Gammes pròpies: copies una del catàleg i l'adaptes</li></ul>
+        <div class="chips" data-chips></div>
+      </div>
+      <div class="pic"><img data-img="procediment" src="img/ca-procediment.jpg" width="1600" height="1440" alt="Fitxa de procediment d'un centre de mecanitzat CNC" loading="lazy"></div>
+    </div>
+
+    <div class="row r">
+      <div class="tx"><h3 data-t="a2t">Inspeccions i dossier per a l'inspector</h3>
+        <p data-t="a2">Les revisions que obliga la llei surten marcades com a reglamentàries, amb els terminis de cada regió: Unió Europea, Espanya, França i Estats Units.</p>
+        <ul><li data-t="a2a">Guardes l'acta, l'organisme i el resultat de cada inspecció</li><li data-t="a2b">Si una inspecció surt malament, l'app crea la feina urgent i para la màquina</li><li data-t="a2c">Un clic i tens el dossier de compliment en PDF, a punt per ensenyar</li></ul>
+      </div>
+      <div class="pic"><img data-img="dossier" src="img/ca-dossier.jpg" width="1600" height="1440" alt="Dossier de compliment reglamentari" loading="lazy"></div>
+    </div>
+
+    <div class="row">
+      <div class="tx"><h3 data-t="a3t">Quant et costen les aturades</h3>
+        <p data-t="a3">Poses el cost d'una hora aturada de cada màquina i l'app calcula en euros el que t'ha costat cada avaria.</p>
+        <ul><li data-t="a3a">Informe mensual d'una pàgina per a la direcció, amb gràfic de 12 mesos</li><li data-t="a3b">Les màquines que més s'aturen, amb hores i cost</li><li data-t="a3c">MTBF i MTTR de cada màquina, calculats sols</li></ul>
+      </div>
+      <div class="pic"><img data-img="informe" src="img/ca-informe.jpg" width="1600" height="1216" alt="Informe mensual per a direcció amb el cost de les aturades" loading="lazy"></div>
+    </div>
+
+    <div class="row r">
+      <div class="tx"><h3 data-t="a4t">El tècnic, al mòbil</h3>
+        <p data-t="a4">Cada màquina té la seva etiqueta QR. El tècnic l'escaneja, tria la revisió, apunta les lectures i l'envia a l'editor. Sense paper i sense instal·lar res.</p>
+        <ul><li data-t="a4a">Les dades no passen per cap servidor: van del mòbil a l'app</li><li data-t="a4b">El mòbil mostra la revisió en l'idioma del tècnic</li></ul>
+      </div>
+      <div class="phones"><div class="phone"><img data-img="mobil1" src="img/ca-mobil1.jpg" width="780" height="1688" alt="Pàgina del tècnic al mòbil: llista de revisions" loading="lazy"></div><div class="phone"><img data-img="mobil2" src="img/ca-mobil2.jpg" width="780" height="1688" alt="Pàgina del tècnic al mòbil: registre d'una revisió" loading="lazy"></div></div>
+    </div>
+
+    <div class="row">
+      <div class="tx"><h3 data-t="a5t">Comences en 5 minuts amb el teu Excel</h3>
+        <p data-t="a5">Copies la llista de màquines que ja tens a l'Excel i l'enganxes. L'app endevina què és cada columna i quina gamma va a cada màquina.</p>
+        <ul><li data-t="a5a">Ho revises abans d'importar i canvies el que calgui</li><li data-t="a5b">Les màquines entren amb els seus programes ja creats</li></ul>
+      </div>
+      <div class="pic"><img data-img="importar" src="img/ca-importar.jpg" width="1600" height="688" alt="Importar màquines des d'Excel" loading="lazy"></div>
+    </div>
+
+    <div class="row r">
+      <div class="tx"><h3 data-t="a6t">La fitxa completa de cada màquina</h3>
+        <p data-t="a6">Dades de la placa, recanvis crítics, manuals, peces pendents, historial i indicadors, tot en un lloc.</p>
+        <ul><li data-t="a6a">Les dades són teves: es queden al PC i a la carpeta de xarxa de l'empresa</li><li data-t="a6b">Còpies de seguretat automàtiques i recuperació en un clic</li><li data-t="a6c">Un PC edita i la resta de l'empresa consulta</li></ul>
+      </div>
+      <div class="pic"><img data-img="fitxa3" src="img/ca-fitxa3.jpg" width="1339" height="1350" alt="Fitxa de màquina amb peces pendents i indicadors" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.vid{padding:70px 0;background:var(--navy2);color:#fff;margin-top:60px}
+.vid h2{margin-bottom:22px}
+.vbox{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0d1117;border:1px solid #ffffff22}
+.vbox video{width:100%;height:100%;display:block}
+</style>
+<section class="vid" id="video">
+  <div class="wrap">
+    <h2 data-t="vt">L'app en 90 segons</h2>
+    <div class="vbox" id="vbox"><video controls preload="none" playsinline src="video/alpha-app-ca.mp4" poster="video/alpha-app-ca.jpg" aria-label="Vídeo de presentació de l'app"></video></div>
+  </div>
+</section>
+
+<style>
+.cmp{padding:80px 0 30px}
+.cmp table{width:100%;border-collapse:collapse;margin-top:26px;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.cmp th,.cmp td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{background:var(--navy);color:#fff;font-weight:600}
+.cmp thead th:nth-child(2){color:var(--amber)}
+.cmp tbody th{font-weight:600;width:24%}
+.cmp td.us{font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th,.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start;width:auto!important}.stack tbody th{padding-inline-start:14px}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--dim);font-weight:400}}
+</style>
+<section class="cmp">
+  <div class="wrap">
+    <h2 data-t="ct">Comparada amb una GMAO al núvol</h2>
+    <table class="stack">
+      <thead><tr><th></th><th data-t="c0a">Manteniment del Taller</th><th data-t="c0b">GMAO al núvol habitual</th></tr></thead>
+      <tbody>
+        <tr><th data-t="c1">Pagament</th><td class="us" data-t="c1a">Una sola vegada per empresa</td><td data-t="c1b">Cada mes, per cada usuari</td></tr>
+        <tr><th data-t="c2">Sense internet</th><td class="us" data-t="c2a">Sí, sempre</td><td data-t="c2b">No</td></tr>
+        <tr><th data-t="c3">On són les dades</th><td class="us" data-t="c3a">Al teu PC i a la teva xarxa</td><td data-t="c3b">Als servidors del proveïdor</td></tr>
+        <tr><th data-t="c4">Plans de manteniment</th><td class="us" data-t="c4a">11 gammes incloses, amb normativa</td><td data-t="c4b">Els escrius tu</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+.preus{padding:70px 0}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:1100px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc{background:var(--card);border:2px solid var(--navy);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px}
+:root[data-theme=dark] .pc,.pc{border-color:light-dark(var(--navy),#3a4d74)}
+.pc.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pc .k{font-size:14px;font-weight:600;color:var(--rust)}.pc.main .k{color:var(--amber)}
+.pc .v{font:700 40px/1 "Space Grotesk",sans-serif}.pc .v small{font:500 15px Inter,sans-serif;opacity:.8}
+.pc .v em{font:500 16px Inter,sans-serif;font-style:normal;opacity:.85;margin-right:4px}
+.pc p{margin:0;color:var(--dim)}.pc.main p{color:#d5dce8}
+.note{margin-top:16px;color:var(--dim);font-size:14.5px}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="preus" id="preus">
+  <div class="wrap">
+    <h2 data-t="pt">Preus clars, sense quotes</h2>
+    <div class="pg">
+      <div class="pc main"><span class="k" data-t="p1k">Llicència completa</span><div class="v">790 € <small data-t="tax">+ IVA</small></div><p data-t="p1">Pagament únic per empresa, tots els PC i màquines il·limitades. Sense quotes mensuals.</p></div>
+      <div class="pc"><span class="k" data-t="p4k">Llicència Taller petit</span><div class="v">390 € <small data-t="tax">+ IVA</small></div><p data-t="p4">Fins a 5 màquines, amb totes les funcions. Si creixes, passes a la completa pagant només la diferència.</p></div>
+      <div class="pc"><span class="k" data-t="p2k">Posada en marxa</span><div class="v"><em data-t="from">des de</em>450 € <small data-t="tax">+ IVA</small></div><p data-t="p2">Entrem les màquines, apliquem les gammes i formem l'equip. Pressupost a mida.</p></div>
+      <div class="pc"><span class="k" data-t="p3k">Suport anual</span><div class="v">190 € <small data-t="p3u">/any + IVA</small></div><p data-t="p3">Dubtes, correccions i versions noves. Opcional; el primer any, inclòs. Llicència Taller petit: 90 €/any.</p></div>
+    </div>
+    <p class="note" data-t="pn">La prova gratuïta dura 30 dies, amb totes les funcions i fins a 10 màquines. Després l'app queda en mode consulta: no s'esborra res i pots exportar les teves dades.</p>
+  </div>
+</section>
+
+<style>
+.steps{padding:30px 0 70px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.st div{background:var(--soft);border-radius:14px;padding:22px}
+.st b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--amber);color:#1a1205;font:700 20px "Space Grotesk",sans-serif;margin-bottom:12px}
+.st h3{font-size:20px;margin-bottom:6px}.st p{margin:0;color:var(--dim)}
+@media(max-width:860px){.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="steps">
+  <div class="wrap">
+    <h2 data-t="st">Com començar</h2>
+    <div class="st">
+      <div><b>1</b><h3 data-t="s1t">Baixa la prova</h3><p data-t="s1">Un sol fitxer. L'obres amb Chrome o Edge i ja hi pots treballar.</p></div>
+      <div><b>2</b><h3 data-t="s2t">Prova-la amb les teves màquines</h3><p data-t="s2">Durant 30 dies, importa fins a 10 màquines i fes-hi servir les gammes, els avisos i els informes.</p></div>
+      <div><b>3</b><h3 data-t="s3t">Compra la llicència</h3><p data-t="s3">Tria la completa o la de Taller petit. Rebràs la teva còpia amb el nom de l'empresa i les dades de la prova es conserven.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{padding:70px 0;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.faq .wrap{max-width:900px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;min-height:44px}
+.faq details p{margin:0 0 16px;color:var(--dim)}
+</style>
+<section class="faq" id="preguntes">
+  <div class="wrap">
+    <h2 data-t="qt">Preguntes freqüents</h2>
+    <details><summary data-t="q1">Cal internet?</summary><p data-t="r1">No. L'app és un sol fitxer que s'obre amb Chrome o Edge i funciona sense connexió. Només la pàgina del mòbil del tècnic necessita una adreça web, i ja te la donem nosaltres.</p></details>
+    <details><summary data-t="q2">On es guarden les dades?</summary><p data-t="r2">Al navegador del PC i, si ho actives, en una còpia a la carpeta de xarxa de l'empresa. Nosaltres no les veiem mai.</p></details>
+    <details><summary data-t="q3">Quants PC la poden fer servir?</summary><p data-t="r3">Tots els de l'empresa. Un PC edita i els altres consulten la informació des de la carpeta compartida.</p></details>
+    <details><summary data-t="q4">Què passa quan s'acaba la prova?</summary><p data-t="r4">Passats els 30 dies, l'app queda en mode consulta: pots veure i exportar totes les teves dades, però no n'hi pots afegir de noves. Amb la llicència hi tornes a treballar amb tot, i els impresos ja no porten la marca de prova.</p></details>
+    <details><summary data-t="q5">I si ja tinc les màquines en un Excel?</summary><p data-t="r5">Copies les files, les enganxes a l'app i en uns minuts les tens totes, amb les gammes aplicades.</p></details>
+    <details><summary data-t="q6">Hi ha quotes mensuals?</summary><p data-t="r6">No. La llicència es paga una sola vegada. El suport anual és opcional, i el primer any ja és inclòs.</p></details>
+  </div>
+</section>
+
+<style>
+.apps{padding:60px 0;background:var(--soft)}
+.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.ac h3{font-size:22px}.ac p{margin:0;color:var(--dim);flex:1}.ac .aqui{color:var(--dim);font-size:14px;font-weight:600}
+.apps .note{margin-top:14px;color:var(--dim);font-size:14.5px}
+@media(max-width:760px){.ag{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="apps" id="apps">
+<div class="wrap">
+<h2 data-t="apt">Les nostres apps</h2>
+<div class="ag">
+<div class="ac"><h3 data-t="ap1t">Manteniment del Taller</h3><p data-t="ap1">Manteniment preventiu (GMAO) per a tallers i plantes industrials: gammes, inspeccions, aturades i el tècnic al mòbil.</p><span class="aqui" data-t="ap1b">Ets en aquesta pàgina</span></div>
+<div class="ac"><h3 data-t="ap2t">Processos de Mecanitzat</h3><p data-t="ap2">Full de procés i pressupost de peces de torn i fresa: rpm, avanços, potència, temps i preu per lots.</p><div><a class="btn a" href="processos.html" data-t="ap2b">Veure Processos de Mecanitzat</a></div></div>
+</div>
+<p class="note" data-t="apn">Les dues apps juntes: 990 € + IVA.</p>
+</div>
+</section>
+<style>
+.con{background:var(--navy);color:#fff;padding:64px 0}
+.con .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.con p{color:#d5dce8;margin:12px 0 0;font-size:18px}
+.con .who{font-size:18px;line-height:1.9}.con .who a{color:var(--amber);text-decoration:none;font-weight:600}
+@media(max-width:860px){.con .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="con" id="contacte">
+  <div class="wrap">
+    <div><h2 data-t="kt">Parlem del teu taller</h2><p data-t="ks">T'ensenyo l'app amb les teves màquines i et preparo un pressupost sense compromís.</p>
+      <div class="cta" style="margin-top:22px"><a class="btn a dl" href="descarrega/manteniment-taller-prova.html" download="manteniment-taller-prova.html" data-t="cta1">Baixa la prova gratis</a></div></div>
+    <div class="who"><b>Alpha Balde Kande</b><br><a href="mailto:balpha5@gmail.com">balpha5@gmail.com</a><br><a href="tel:+34689407860">+34 689 407 860</a></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--navy2);color:#aab5c7;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<style>
+.legal{padding:40px 0;background:var(--bg);border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+.legal h2{font-size:24px;color:var(--ink);margin-bottom:12px}
+.legal dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;margin:0 0 12px}
+.legal dt{font-weight:600;color:var(--ink)}.legal dd{margin:0}
+.legal p{margin:0;max-width:60em}
+footer a{color:#d5dce8}
+</style>
+<section class="legal" id="avis-legal">
+  <div class="wrap">
+    <h2 data-t="lt">Avís legal</h2>
+    <dl>
+      <dt data-t="l1">Titular</dt><dd>Alpha Balde Kande</dd>
+      <dt>NIF</dt><dd>41026927X</dd>
+      <dt data-t="l2">Adreça</dt><dd>Avinguda Ribera de la Burgada, 28-23, 08389 Palafolls (Barcelona)</dd>
+      <dt data-t="l3">Contacte</dt><dd>balpha5@gmail.com · +34 689 407 860</dd>
+    </dl>
+    <p data-t="l4">Privacitat: aquesta web no fa servir galetes. Compta les visites de manera anònima amb Cloudflare Web Analytics, que no identifica ningú. Si omples el formulari de descàrrega, el responsable de les dades és Alpha Balde Kande. Les fem servir només per enviar-te informació sobre la prova i fer-ne el seguiment; es guarden a Formularis de Google i no es donen a ningú més. Pots demanar en qualsevol moment veure-les, corregir-les o esborrar-les escrivint a balpha5@gmail.com.</p>
+  </div>
+</section>
+
+
+<style>
+#dlg{border:0;border-radius:14px;max-height:calc(100vh - 32px);overflow:auto;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0008}
+#dlg::backdrop{background:#0b1220b3}
+#dlg form{padding:26px 26px 22px;display:grid;gap:12px}
+#dlg h2{margin:0;font:700 24px "Space Grotesk",sans-serif}
+#dlg p{margin:0;color:var(--dim);font-size:15px}
+#dlg label{display:grid;gap:4px;font-size:14px;font-weight:600}
+#dlg input[type=text],#dlg input[type=email],#dlg input[type=tel],#dlg select{font:inherit;font-weight:400;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#dlg .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;color:var(--dim)}
+#dlg .chk input{margin-top:3px;width:18px;height:18px;flex:none}
+#dlg .dlg-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:4px}
+#dlg .skip{background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font:inherit;font-size:13.5px;padding:4px 0}
+#dlg .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:26px;line-height:1;color:var(--dim);cursor:pointer}
+#dlg .err{color:#c2410c;font-size:14px;display:none}
+#dlg .ok{padding:30px 26px;display:none;gap:10px}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <button class="x" type="button" id="dlg-x" aria-label="Tanca" title="Tanca">×</button>
+  <form id="dlg-f" novalidate>
+    <h2 id="dlg-t" data-t="mT">Abans de descarregar</h2>
+    <p data-t="mS">Deixa'ns les teves dades i t'ajudarem durant els 30 dies de prova. Només les fem servir per a això.</p>
+    <label><span data-t="mE">Empresa</span><input type="text" name="empresa" autocomplete="organization" required></label>
+    <label><span data-t="mN">Nom i cognoms</span><input type="text" name="nom" autocomplete="name"></label>
+    <label><span data-t="mC">Correu electrònic</span><input type="email" name="correu" autocomplete="email" required></label>
+    <label><span data-t="mTel">Telèfon (opcional)</span><input type="tel" name="telefon" autocomplete="tel"></label>
+    <label><span data-t="mM">Quantes màquines teniu?</span><select name="maquines"><option value="" data-t="mo0">Tria una opció</option><option value="1-5" data-t="mo1">D'1 a 5</option><option value="6-20" data-t="mo2">De 6 a 20</option><option value="21-50" data-t="mo3">De 21 a 50</option><option value="50+" data-t="mo4">Més de 50</option></select></label>
+    <label class="chk"><input type="checkbox" name="accepto" required><span><span data-t="mP">Accepto que Alpha app guardi aquestes dades per enviar-me informació sobre la prova i fer-ne el seguiment. Puc demanar que les esborrin quan vulgui.</span> <a href="#avis-legal" id="dlg-priv" data-t="mPl">Llegeix la privacitat</a></span></label>
+    <div class="err" id="dlg-err" role="alert" data-t="mErr">Omple l'empresa, el correu i accepta la privacitat.</div>
+    <div class="dlg-row"><button class="btn a" type="submit" data-t="mB">Descarrega la prova</button><button class="skip" type="button" id="dlg-skip" data-t="mSkip">Prefereixo descarregar sense deixar dades</button></div>
+  </form>
+  <div class="ok" id="dlg-ok"><h2 data-t="mOk">Gràcies! La descàrrega ha començat.</h2><p><a href="descarrega/manteniment-taller-prova.html" id="dlg-again" class="dl" download="manteniment-taller-prova.html" data-t="mOk2">Si no ha començat, fes clic aquí.</a></p></div>
+</dialog>
+<footer><div class="wrap"><span>© 2026 Alpha app · Alpha Balde Kande · <a href="#avis-legal" data-t="lt">Avís legal</a></span><span data-t="fo">Manteniment del Taller · Llicència d'ús per empresa</span></div></footer>
+
+<script>
+{
+const T = {
+ca:{},
+es:{sw1:"Mantenimiento del Taller",sw2:"Procesos de Mecanizado",nav5:"Procesos",apt:"Nuestras apps",ap1t:"Mantenimiento del Taller",ap1:"Mantenimiento preventivo (GMAO) para talleres y plantas industriales: gamas, inspecciones, paradas y el técnico en el móvil.",ap1b:"Estás en esta página",ap2t:"Procesos de Mecanizado",ap2:"Hoja de proceso y presupuesto de piezas de torno y fresa: rpm, avances, potencia, tiempo y precio por lotes.",ap2b:"Ver Procesos de Mecanizado",apn:"Las dos apps juntas: 990 € + IVA.",mT:"Antes de descargar",mS:"Déjanos tus datos y te ayudaremos durante los 30 días de prueba. Solo los usamos para eso.",mE:"Empresa",mN:"Nombre y apellidos",mC:"Correo electrónico",mTel:"Teléfono (opcional)",mM:"¿Cuántas máquinas tenéis?",mo0:"Elige una opción",mo1:"De 1 a 5",mo2:"De 6 a 20",mo3:"De 21 a 50",mo4:"Más de 50",mP:"Acepto que Alpha app guarde estos datos para enviarme información sobre la prueba y hacer su seguimiento. Puedo pedir que los borren cuando quiera.",mPl:"Lee la privacidad",mB:"Descarga la prueba",mSkip:"Prefiero descargar sin dejar datos",mOk:"¡Gracias! La descarga ha empezado.",mOk2:"Si no ha empezado, haz clic aquí.",mX:"Cerrar",mErr:"Rellena la empresa, el correo y acepta la privacidad.",lt:"Aviso legal",l1:"Titular",l2:"Dirección",l3:"Contacto",l4:"Privacidad: esta web no usa cookies. Cuenta las visitas de forma anónima con Cloudflare Web Analytics, que no identifica a nadie. Si rellenas el formulario de descarga, el responsable de los datos es Alpha Balde Kande. Solo los usamos para enviarte información sobre la prueba y hacer su seguimiento; se guardan en Formularios de Google y no se ceden a nadie. Puedes pedir en cualquier momento verlos, corregirlos o borrarlos escribiendo a balpha5@gmail.com.",nav1:"Funciones",nav2:"Precios",nav3:"Preguntas",nav4:"Contacto",
+h1:"Mantenimiento preventivo sin cuota mensual",lead:"La app de mantenimiento (GMAO) para talleres y plantas industriales pequeñas y medianas. Funciona sin internet, en 4 idiomas, con 11 gamas técnicas ya hechas.",
+cta1:"Descarga la prueba gratis",cta2:"Mira el vídeo",cta3:"30 días de prueba con todas las funciones. Se abre con Chrome o Edge, en Windows, Mac o Linux.",
+f1t:"Sin internet",f1:"Un solo archivo que se abre en el navegador.",f2t:"Pago único",f2:"Una licencia por empresa, todos los PC.",f3t:"11 gamas hechas",f3:"Tareas, criterios, seguridad y normativa.",f4t:"4 idiomas",f4:"Catalán, castellano, francés e inglés.",
+ft:"Todo lo que necesita un taller, sin complicaciones",fs:"Pensada para equipos de 1 a 5 técnicos que hoy trabajan con papel o con Excel.",
+a1t:"Gamas técnicas ya hechas",a1:"Eliges el tipo de máquina y la app crea todos los programas: diario, semanal, mensual, trimestral, semestral y anual. Cada tarea lleva su criterio de aceptación, el tiempo y el recambio.",
+a1a:"Ficha de procedimiento lista para imprimir, con las normas de seguridad",a1b:"Avisos cuando una revisión está a punto de tocar o ya ha vencido",a1c:"Gamas propias: copias una del catálogo y la adaptas",
+a2t:"Inspecciones y dossier para el inspector",a2:"Las revisiones que obliga la ley salen marcadas como reglamentarias, con los plazos de cada región: Unión Europea, España, Francia y Estados Unidos.",
+a2a:"Guardas el acta, el organismo y el resultado de cada inspección",a2b:"Si una inspección sale mal, la app crea el trabajo urgente y para la máquina",a2c:"Con un clic tienes el dossier de cumplimiento en PDF, listo para enseñar",
+a3t:"Cuánto te cuestan las paradas",a3:"Pones el coste de una hora parada de cada máquina y la app calcula en euros lo que te ha costado cada avería.",
+a3a:"Informe mensual de una página para la dirección, con gráfico de 12 meses",a3b:"Las máquinas que más se paran, con horas y coste",a3c:"MTBF y MTTR de cada máquina, calculados solos",
+a4t:"El técnico, en el móvil",a4:"Cada máquina tiene su etiqueta QR. El técnico la escanea, elige la revisión, anota las lecturas y la envía al editor. Sin papel y sin instalar nada.",
+a4a:"Los datos no pasan por ningún servidor: van del móvil a la app",a4b:"El móvil muestra la revisión en el idioma del técnico",
+a5t:"Empiezas en 5 minutos con tu Excel",a5:"Copias la lista de máquinas que ya tienes en Excel y la pegas. La app adivina qué es cada columna y qué gama va a cada máquina.",
+a5a:"Lo revisas antes de importar y cambias lo que haga falta",a5b:"Las máquinas entran con sus programas ya creados",
+a6t:"La ficha completa de cada máquina",a6:"Datos de la placa, recambios críticos, manuales, piezas pendientes, historial e indicadores, todo en un sitio.",
+a6a:"Los datos son tuyos: se quedan en el PC y en la carpeta de red de la empresa",a6b:"Copias de seguridad automáticas y recuperación con un clic",a6c:"Un PC edita y el resto de la empresa consulta",
+vt:"La app en 90 segundos",
+ct:"Comparada con una GMAO en la nube",c0a:"Mantenimiento del Taller",c0b:"GMAO en la nube habitual",c1:"Pago",c1a:"Una sola vez por empresa",c1b:"Cada mes, por cada usuario",c2:"Sin internet",c2a:"Sí, siempre",c2b:"No",c3:"Dónde están los datos",c3a:"En tu PC y en tu red",c3b:"En los servidores del proveedor",c4:"Planes de mantenimiento",c4a:"11 gamas incluidas, con normativa",c4b:"Los escribes tú",
+pt:"Precios claros, sin cuotas",p1k:"Licencia completa",tax:"+ IVA",p1:"Pago único por empresa, todos los PC y máquinas ilimitadas. Sin cuotas mensuales.",p4k:"Licencia Taller pequeño",p4:"Hasta 5 máquinas, con todas las funciones. Si creces, pasas a la completa pagando solo la diferencia.",p2k:"Puesta en marcha",from:"desde",p2:"Damos de alta las máquinas, aplicamos las gamas y formamos al equipo. Presupuesto a medida.",p3k:"Soporte anual",p3u:"/año + IVA",p3:"Dudas, correcciones y versiones nuevas. Opcional; el primer año, incluido. Licencia Taller pequeño: 90 €/año.",pn:"La prueba gratuita dura 30 días, con todas las funciones y hasta 10 máquinas. Después la app queda en modo consulta: no se borra nada y puedes exportar tus datos.",
+st:"Cómo empezar",s1t:"Descarga la prueba",s1:"Un solo archivo. Lo abres con Chrome o Edge y ya puedes trabajar.",s2t:"Pruébala con tus máquinas",s2:"Durante 30 días, importa hasta 10 máquinas y usa las gamas, los avisos y los informes.",s3t:"Compra la licencia",s3:"Elige la completa o la de Taller pequeño. Recibirás tu copia con el nombre de la empresa y los datos de la prueba se conservan.",
+qt:"Preguntas frecuentes",q1:"¿Hace falta internet?",r1:"No. La app es un solo archivo que se abre con Chrome o Edge y funciona sin conexión. Solo la página del móvil del técnico necesita una dirección web, y te la damos nosotros.",
+q2:"¿Dónde se guardan los datos?",r2:"En el navegador del PC y, si lo activas, en una copia en la carpeta de red de la empresa. Nosotros no los vemos nunca.",
+q3:"¿Cuántos PC pueden usarla?",r3:"Todos los de la empresa. Un PC edita y los demás consultan la información desde la carpeta compartida.",
+q4:"¿Qué pasa cuando se acaba la prueba?",r4:"Pasados los 30 días, la app queda en modo consulta: puedes ver y exportar todos tus datos, pero no añadir nuevos. Con la licencia vuelves a trabajar con todo, y los impresos ya no llevan la marca de prueba.",
+q5:"¿Y si ya tengo las máquinas en un Excel?",r5:"Copias las filas, las pegas en la app y en unos minutos las tienes todas, con las gamas aplicadas.",
+q6:"¿Hay cuotas mensuales?",r6:"No. La licencia se paga una sola vez. El soporte anual es opcional, y el primer año ya está incluido.",
+kt:"Hablemos de tu taller",ks:"Te enseño la app con tus máquinas y te preparo un presupuesto sin compromiso.",fo:"Mantenimiento del Taller · Licencia de uso por empresa"},
+fr:{sw1:"Maintenance de l'atelier",sw2:"Processus d'usinage",nav5:"Usinage",apt:"Nos apps",ap1t:"Maintenance de l'atelier",ap1:"Maintenance préventive (GMAO) pour ateliers et sites industriels : gammes, inspections, arrêts et le technicien sur téléphone.",ap1b:"Vous êtes sur cette page",ap2t:"Processus d'usinage",ap2:"Gamme d'usinage et devis de pièces tournées et fraisées : vitesse, avances, puissance, temps et prix par lot.",ap2b:"Voir Processus d'usinage",apn:"Les deux apps ensemble : 990 € HT.",mT:"Avant de télécharger",mS:"Laissez-nous vos coordonnées et nous vous aiderons pendant les 30 jours d'essai. Nous ne les utilisons que pour cela.",mE:"Entreprise",mN:"Nom et prénom",mC:"Adresse e-mail",mTel:"Téléphone (facultatif)",mM:"Combien de machines avez-vous ?",mo0:"Choisissez une option",mo1:"De 1 à 5",mo2:"De 6 à 20",mo3:"De 21 à 50",mo4:"Plus de 50",mP:"J'accepte qu'Alpha app conserve ces données pour m'envoyer des informations sur l'essai et en assurer le suivi. Je peux demander leur suppression à tout moment.",mPl:"Lire la politique de confidentialité",mB:"Télécharger l'essai",mSkip:"Je préfère télécharger sans laisser mes coordonnées",mOk:"Merci ! Le téléchargement a commencé.",mOk2:"S'il n'a pas commencé, cliquez ici.",mX:"Fermer",mErr:"Indiquez l'entreprise, l'e-mail et acceptez la politique de confidentialité.",lt:"Mentions légales",l1:"Éditeur",l2:"Adresse",l3:"Contact",l4:"Confidentialité : ce site n'utilise pas de cookies. Il compte les visites de façon anonyme avec Cloudflare Web Analytics, qui n'identifie personne. Si vous remplissez le formulaire de téléchargement, le responsable des données est Alpha Balde Kande. Elles servent uniquement à vous envoyer des informations sur l'essai et à en assurer le suivi ; elles sont conservées dans Google Forms et ne sont transmises à personne. Vous pouvez à tout moment demander à les consulter, les corriger ou les effacer en écrivant à balpha5@gmail.com.",nav1:"Fonctions",nav2:"Tarifs",nav3:"Questions",nav4:"Contact",
+h1:"La maintenance préventive sans abonnement",lead:"L'app de maintenance (GMAO) pour les ateliers et les sites industriels des PME. Elle fonctionne sans internet, en 4 langues, avec 11 gammes techniques prêtes à l'emploi.",
+cta1:"Télécharger l'essai gratuit",cta2:"Voir la vidéo",cta3:"30 jours d'essai avec toutes les fonctions. S'ouvre avec Chrome ou Edge, sous Windows, Mac ou Linux.",
+f1t:"Sans internet",f1:"Un seul fichier qui s'ouvre dans le navigateur.",f2t:"Paiement unique",f2:"Une licence par entreprise, tous les PC.",f3t:"11 gammes prêtes",f3:"Tâches, critères, sécurité et réglementation.",f4t:"4 langues",f4:"Catalan, espagnol, français et anglais.",
+ft:"Tout ce dont un atelier a besoin, en toute simplicité",fs:"Conçue pour les équipes de 1 à 5 techniciens qui travaillent aujourd'hui sur papier ou sur Excel.",
+a1t:"Des gammes techniques prêtes à l'emploi",a1:"Vous choisissez le type de machine et l'app crée tous les programmes : quotidien, hebdomadaire, mensuel, trimestriel, semestriel et annuel. Chaque tâche a son critère d'acceptation, son temps et sa pièce de rechange.",
+a1a:"Fiche de procédure prête à imprimer, avec les consignes de sécurité",a1b:"Alertes quand un contrôle arrive à échéance ou est en retard",a1c:"Gammes personnalisées : vous copiez une gamme du catalogue et l'adaptez",
+a2t:"Inspections et dossier pour le contrôleur",a2:"Les vérifications imposées par la loi sont marquées comme réglementaires, avec les délais de chaque région : Union européenne, Espagne, France et États-Unis.",
+a2a:"Vous enregistrez le rapport, l'organisme et le résultat de chaque inspection",a2b:"Si une inspection est défavorable, l'app crée l'intervention urgente et arrête la machine",a2c:"En un clic, le dossier de conformité en PDF, prêt à présenter",
+a3t:"Ce que vous coûtent les arrêts",a3:"Vous indiquez le coût d'une heure d'arrêt de chaque machine et l'app calcule en euros ce que vous a coûté chaque panne.",
+a3a:"Rapport mensuel d'une page pour la direction, avec graphique sur 12 mois",a3b:"Les machines qui s'arrêtent le plus, avec heures et coût",a3c:"MTBF et MTTR de chaque machine, calculés automatiquement",
+a4t:"Le technicien, sur son téléphone",a4:"Chaque machine a son étiquette QR. Le technicien la scanne, choisit le contrôle, note les relevés et l'envoie à l'éditeur. Sans papier et sans rien installer.",
+a4a:"Les données ne passent par aucun serveur : elles vont du téléphone à l'app",a4b:"Le téléphone affiche le contrôle dans la langue du technicien",
+a5t:"Démarrez en 5 minutes avec votre Excel",a5:"Vous copiez la liste des machines que vous avez déjà dans Excel et vous la collez. L'app devine chaque colonne et la gamme de chaque machine.",
+a5a:"Vous vérifiez avant d'importer et corrigez si besoin",a5b:"Les machines arrivent avec leurs programmes déjà créés",
+a6t:"La fiche complète de chaque machine",a6:"Données de la plaque, pièces critiques, manuels, pièces en attente, historique et indicateurs, tout au même endroit.",
+a6a:"Vos données restent chez vous : sur le PC et dans le dossier réseau de l'entreprise",a6b:"Sauvegardes automatiques et récupération en un clic",a6c:"Un PC modifie, le reste de l'entreprise consulte",
+vt:"L'app en 90 secondes",
+ct:"Comparée à une GMAO dans le cloud",c0a:"Maintenance de l'Atelier",c0b:"GMAO cloud courante",c1:"Paiement",c1a:"Une seule fois par entreprise",c1b:"Chaque mois, par utilisateur",c2:"Sans internet",c2a:"Oui, toujours",c2b:"Non",c3:"Où sont les données",c3a:"Sur votre PC et votre réseau",c3b:"Sur les serveurs du fournisseur",c4:"Plans de maintenance",c4a:"11 gammes incluses, avec réglementation",c4b:"À rédiger vous-même",
+pt:"Des prix clairs, sans abonnement",p1k:"Licence complète",tax:"HT",p1:"Paiement unique par entreprise, tous les PC et machines illimitées. Sans abonnement mensuel.",p4k:"Licence Petit atelier",p4:"Jusqu'à 5 machines, avec toutes les fonctions. Si vous grandissez, vous passez à la complète en payant seulement la différence.",p2k:"Mise en service",from:"à partir de",p2:"Nous saisissons les machines, appliquons les gammes et formons l'équipe. Devis sur mesure.",p3k:"Support annuel",p3u:"/an HT",p3:"Questions, corrections et nouvelles versions. En option ; la première année est incluse. Licence Petit atelier : 90 €/an.",pn:"L'essai gratuit dure 30 jours, avec toutes les fonctions et jusqu'à 10 machines. Ensuite l'app passe en mode consultation : rien n'est effacé et vous pouvez exporter vos données.",
+st:"Comment démarrer",s1t:"Téléchargez l'essai",s1:"Un seul fichier. Vous l'ouvrez avec Chrome ou Edge et vous pouvez travailler.",s2t:"Testez-la avec vos machines",s2:"Pendant 30 jours, importez jusqu'à 10 machines et utilisez les gammes, les alertes et les rapports.",s3t:"Achetez la licence",s3:"Choisissez la complète ou la Petit atelier. Vous recevez votre copie au nom de l'entreprise et les données de l'essai sont conservées.",
+qt:"Questions fréquentes",q1:"Faut-il internet ?",r1:"Non. L'app est un seul fichier qui s'ouvre avec Chrome ou Edge et fonctionne hors ligne. Seule la page du technicien sur téléphone a besoin d'une adresse web, et nous vous la fournissons.",
+q2:"Où sont enregistrées les données ?",r2:"Dans le navigateur du PC et, si vous l'activez, dans une copie sur le dossier réseau de l'entreprise. Nous ne les voyons jamais.",
+q3:"Combien de PC peuvent l'utiliser ?",r3:"Tous ceux de l'entreprise. Un PC modifie et les autres consultent les informations depuis le dossier partagé.",
+q4:"Que se passe-t-il à la fin de l'essai ?",r4:"Après 30 jours, l'app passe en mode consultation : vous pouvez voir et exporter toutes vos données, mais pas en ajouter de nouvelles. Avec la licence, vous retrouvez toutes les fonctions, et les impressions ne portent plus la mention d'essai.",
+q5:"Et si mes machines sont déjà dans un Excel ?",r5:"Vous copiez les lignes, vous les collez dans l'app et, en quelques minutes, elles sont toutes là, avec les gammes appliquées.",
+q6:"Y a-t-il un abonnement mensuel ?",r6:"Non. La licence se paie une seule fois. Le support annuel est en option, et la première année est déjà incluse.",
+kt:"Parlons de votre atelier",ks:"Je vous montre l'app avec vos machines et je vous prépare un devis sans engagement.",fo:"Maintenance de l'Atelier · Licence d'utilisation par entreprise"},
+en:{sw1:"Workshop Maintenance",sw2:"Machining Processes",nav5:"Machining",apt:"Our apps",ap1t:"Workshop Maintenance",ap1:"Preventive maintenance (CMMS) for workshops and industrial plants: maintenance plans, inspections, downtime and the technician's phone page.",ap1b:"You are on this page",ap2t:"Machining Processes",ap2:"Process sheets and quotes for turned and milled parts: rpm, feeds, power, time and price per batch.",ap2b:"See Machining Processes",apn:"Both apps together: €990 + VAT.",mT:"Before you download",mS:"Leave us your details and we'll help you during the 30-day trial. We use them for nothing else.",mE:"Company",mN:"Full name",mC:"Email",mTel:"Phone (optional)",mM:"How many machines do you have?",mo0:"Choose an option",mo1:"1 to 5",mo2:"6 to 20",mo3:"21 to 50",mo4:"More than 50",mP:"I agree that Alpha app may keep these details to send me information about the trial and follow up on it. I can ask for them to be deleted at any time.",mPl:"Read the privacy notice",mB:"Download the trial",mSkip:"I'd rather download without leaving my details",mOk:"Thank you! Your download has started.",mOk2:"If it hasn't started, click here.",mX:"Close",mErr:"Fill in the company and email, and accept the privacy notice.",lt:"Legal notice",l1:"Owner",l2:"Address",l3:"Contact",l4:"Privacy: this website uses no cookies. It counts visits anonymously with Cloudflare Web Analytics, which identifies no one. If you fill in the download form, the data controller is Alpha Balde Kande. We use your details only to send you information about the trial and follow up on it; they are stored in Google Forms and shared with no one. You can ask at any time to see, correct or delete them by writing to balpha5@gmail.com.",nav1:"Features",nav2:"Pricing",nav3:"FAQ",nav4:"Contact",
+h1:"Preventive maintenance with no monthly fees",lead:"The maintenance app (CMMS) for workshops and small to mid-sized plants. It works offline, in 4 languages, with 11 ready-made technical templates.",
+cta1:"Download the free trial",cta2:"Watch the video",cta3:"30-day trial with every feature. Opens in Chrome or Edge on Windows, Mac or Linux.",
+f1t:"Works offline",f1:"A single file that opens in your browser.",f2t:"One-off payment",f2:"One licence per company, all PCs.",f3t:"11 ready templates",f3:"Tasks, criteria, safety and regulations.",f4t:"4 languages",f4:"Catalan, Spanish, French and English.",
+ft:"Everything a workshop needs, without the hassle",fs:"Built for teams of 1 to 5 technicians who work on paper or in Excel today.",
+a1t:"Ready-made technical templates",a1:"Pick the type of machine and the app creates every schedule: daily, weekly, monthly, quarterly, six-monthly and annual. Each task has its acceptance criterion, time and spare part.",
+a1a:"Print-ready procedure sheet, with the safety rules",a1b:"Alerts when a check is coming up or overdue",a1c:"Your own templates: copy one from the catalogue and adapt it",
+a2t:"Inspections and a file for the inspector",a2:"Checks required by law are marked as statutory, with each region's intervals: European Union, Spain, France and United States.",
+a2a:"Store the report, the inspection body and the result of every inspection",a2b:"If an inspection fails, the app creates the urgent job and stops the machine",a2c:"One click gives you the compliance file as a PDF, ready to show",
+a3t:"What downtime is costing you",a3:"Enter the cost of one hour of downtime for each machine and the app works out what every breakdown cost you.",
+a3a:"One-page monthly report for management, with a 12-month chart",a3b:"The machines that stop the most, with hours and cost",a3c:"MTBF and MTTR for each machine, worked out for you",
+a4t:"The technician, on their phone",a4:"Every machine has its own QR label. The technician scans it, picks the check, enters the readings and sends it to the editor. No paper, nothing to install.",
+a4a:"The data goes through no server: straight from the phone to the app",a4b:"The phone shows the check in the technician's language",
+a5t:"Up and running in 5 minutes with your Excel",a5:"Copy the list of machines you already have in Excel and paste it. The app works out each column and the right template for each machine.",
+a5a:"Review it before importing and change what you need",a5b:"Machines come in with their schedules already set up",
+a6t:"A complete record for every machine",a6:"Nameplate data, critical spares, manuals, open items, history and KPIs, all in one place.",
+a6a:"Your data stays with you: on the PC and in your company's network folder",a6b:"Automatic backups and one-click recovery",a6c:"One PC edits and the rest of the company can view",
+vt:"The app in 90 seconds",
+ct:"Compared with a cloud CMMS",c0a:"Workshop Maintenance",c0b:"Typical cloud CMMS",c1:"Payment",c1a:"Once per company",c1b:"Every month, per user",c2:"Works offline",c2a:"Yes, always",c2b:"No",c3:"Where your data is",c3a:"On your PC and your network",c3b:"On the vendor's servers",c4:"Maintenance plans",c4a:"11 templates included, with regulations",c4b:"You write them yourself",
+pt:"Clear prices, no subscriptions",p1k:"Full licence",tax:"+ VAT",p1:"One-off payment per company, all PCs, unlimited machines. No monthly fees.",p4k:"Small workshop licence",p4:"Up to 5 machines, with every feature. If you grow, upgrade to the full licence by paying only the difference.",p2k:"Setup",from:"from",p2:"We enter your machines, apply the templates and train your team. Quote on request.",p3k:"Annual support",p3u:"/year + VAT",p3:"Questions, fixes and new versions. Optional; first year included. Small workshop licence: €90/year.",pn:"The free trial lasts 30 days, with every feature and up to 10 machines. After that the app switches to view-only mode: nothing is deleted and you can export your data.",
+st:"How to get started",s1t:"Download the trial",s1:"A single file. Open it in Chrome or Edge and start working.",s2t:"Try it with your machines",s2:"For 30 days, import up to 10 machines and use the templates, alerts and reports.",s3t:"Buy the licence",s3:"Choose the full or the small workshop licence. You get your own copy in your company's name and your trial data is kept.",
+qt:"Frequently asked questions",q1:"Do I need internet?",r1:"No. The app is a single file that opens in Chrome or Edge and works offline. Only the technician's phone page needs a web address, and we provide it.",
+q2:"Where is the data stored?",r2:"In the PC's browser and, if you turn it on, in a copy in your company's network folder. We never see it.",
+q3:"How many PCs can use it?",r3:"Every PC in the company. One PC edits and the others view the information from the shared folder.",
+q4:"What happens when the trial ends?",r4:"After 30 days the app switches to view-only mode: you can see and export all your data, but not add new records. With a licence you get every feature back, and printouts no longer carry the trial mark.",
+q5:"What if my machines are already in Excel?",r5:"Copy the rows, paste them into the app and within minutes they're all in, with templates applied.",
+q6:"Are there monthly fees?",r6:"No. You pay for the licence once. Annual support is optional, and the first year is included.",
+kt:"Let's talk about your workshop",ks:"I'll show you the app with your own machines and prepare a no-obligation quote.",fo:"Workshop Maintenance · Licence per company"}
+};
+const CHIPS = {
+ca:["Centre de mecanitzat CNC","Torn CNC","Compressor","Dipòsit d'aire","Xarxa d'aire","Pont grua","Carretó elevador","Quadre elèctric","Central hidràulica","Bomba d'aigua","Soldadura"],
+es:["Centro de mecanizado CNC","Torno CNC","Compresor","Depósito de aire","Red de aire","Puente grúa","Carretilla elevadora","Cuadro eléctrico","Central hidráulica","Bomba de agua","Soldadura"],
+fr:["Centre d'usinage CNC","Tour CNC","Compresseur","Réservoir d'air","Réseau d'air","Pont roulant","Chariot élévateur","Armoire électrique","Centrale hydraulique","Pompe à eau","Soudage"],
+en:["CNC machining centre","CNC lathe","Compressor","Air receiver","Air network","Overhead crane","Forklift","Electrical panel","Hydraulic power unit","Water pump","Welding"]};
+const FILE = {ca:"manteniment-taller-prova.html",es:"mantenimiento-taller-prueba.html",fr:"maintenance-atelier-essai.html",en:"workshop-maintenance-trial.html"};
+const ALT = {
+es:{tauler:"Panel de la app con máquinas, avisos y paradas",procediment:"Ficha de procedimiento de un centro de mecanizado CNC",dossier:"Dossier de cumplimiento reglamentario",informe:"Informe mensual para dirección con el coste de las paradas",mobil1:"Página del técnico en el móvil: lista de revisiones",mobil2:"Página del técnico en el móvil: registro de una revisión",importar:"Importar máquinas desde Excel",fitxa3:"Ficha de máquina con piezas pendientes e indicadores"},
+fr:{tauler:"Tableau de bord de l'app avec machines, alertes et arrêts",procediment:"Fiche de procédure d'un centre d'usinage CNC",dossier:"Dossier de conformité réglementaire",informe:"Rapport mensuel pour la direction avec le coût des arrêts",mobil1:"Page du technicien sur téléphone : liste des contrôles",mobil2:"Page du technicien sur téléphone : saisie d'un contrôle",importar:"Importer des machines depuis Excel",fitxa3:"Fiche machine avec pièces en attente et indicateurs"},
+en:{tauler:"App dashboard with machines, alerts and downtime",procediment:"Procedure sheet for a CNC machining centre",dossier:"Statutory compliance file",informe:"Monthly management report with downtime cost",mobil1:"Technician's phone page: list of checks",mobil2:"Technician's phone page: recording a check",importar:"Importing machines from Excel",fitxa3:"Machine record with open items and KPIs"}};
+const els = [...document.querySelectorAll('[data-t]')];
+els.forEach(e=>{ T.ca[e.dataset.t] = T.ca[e.dataset.t] || e.textContent; });
+const imgs = [...document.querySelectorAll('img[data-img]')];
+const altCa = {}; imgs.forEach(i=>{ altCa[i.dataset.img] = i.alt; });
+const chipBox = document.querySelector('[data-chips]');
+function posa(l){
+  if(!T[l]) l = 'ca';
+  document.documentElement.lang = l;
+  els.forEach(e=>{ const v = T[l][e.dataset.t] || T.ca[e.dataset.t]; if(v) e.textContent = v; });
+  imgs.forEach(i=>{ i.src = 'img/' + l + '-' + i.dataset.img + '.jpg'; i.alt = (ALT[l] && ALT[l][i.dataset.img]) || altCa[i.dataset.img]; });
+  chipBox.innerHTML = ''; CHIPS[l].forEach(c=>{ const s = document.createElement('span'); s.textContent = c; chipBox.appendChild(s); });
+  document.querySelectorAll('a.dl').forEach(a=> a.setAttribute('download', FILE[l]));
+  document.querySelectorAll('.cmp tbody tr').forEach(r=>{ const td = r.querySelectorAll('td'); if(td[0]) td[0].dataset.l = T[l].c0a || T.ca.c0a; if(td[1]) td[1].dataset.l = T[l].c0b || T.ca.c0b; });
+  document.querySelectorAll('.langs button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  const v = document.querySelector('#vbox video');
+  if(v){ const src = 'video/alpha-app-' + l + '.mp4'; if(!v.getAttribute('src').endsWith(src)){ v.setAttribute('src', src); v.poster = 'video/alpha-app-' + l + '.jpg'; } }
+  try{ localStorage.setItem('alpha-web-lang', l); }catch(e){}
+}
+document.querySelectorAll('.langs button').forEach(b=> b.addEventListener('click', ()=>{ posa(b.dataset.l); if(location.hash.length <= 3) history.replaceState(null, '', '#' + b.dataset.l); }));
+let l0 = (location.hash || '').slice(1);
+if(!T[l0]){ try{ l0 = localStorage.getItem('alpha-web-lang') || ''; }catch(e){ l0 = ''; } }
+if(!T[l0]){ const n = (navigator.language || 'ca').slice(0,2).toLowerCase(); l0 = T[n] ? n : (n === 'ca' ? 'ca' : 'en'); }
+posa(l0);
+
+// ---- Descàrrega amb formulari opcional (v. web 2) ----
+// FORM: Formularis de Google de l'Alpha. Si l'adreça és buida, no s'envia res i només es descarrega.
+const FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSeWwByajQ9cS8ygV_lTmhAe3fOBvzxzDVU9BJfUSdXqkFA9nA/formResponse', empresa: 'entry.1221224454', nom: 'entry.992047156', correu: 'entry.1934368138', telefon: 'entry.115021684', maquines: 'entry.161091088', idioma: 'entry.1084325366', origen: 'entry.857811657' };
+const dlg = document.getElementById('dlg'), dlgF = document.getElementById('dlg-f'), dlgOk = document.getElementById('dlg-ok'), dlgErr = document.getElementById('dlg-err');
+function llengua(){ return document.documentElement.lang || 'ca'; }
+function compta(){ // compta una descàrrega (pàgina buida amb el comptador anònim)
+  try{ const f = document.createElement('iframe'); f.hidden = true; f.title = ''; f.src = 'descarrega/baixada.html?l=' + llengua(); document.body.appendChild(f); setTimeout(()=> f.remove(), 15000); }catch(e){}
+}
+function baixa(){
+  const a = document.createElement('a'); a.href = 'descarrega/manteniment-taller-prova.html'; a.setAttribute('download', FILE[llengua()] || FILE.ca);
+  document.body.appendChild(a); a.click(); a.remove(); compta();
+}
+function obre(e){
+  e.preventDefault();
+  let ja = false; try{ ja = localStorage.getItem('alpha-web-dades') === '1'; }catch(_){}
+  if(ja || typeof dlg.showModal !== 'function'){ baixa(); return; }
+  dlgF.style.display = ''; dlgOk.style.display = 'none'; dlgErr.style.display = 'none';
+  dlg.showModal(); setTimeout(()=>{ const i = dlgF.querySelector('input'); if(i) i.focus(); }, 30);
+}
+document.querySelectorAll('a.dl').forEach(a=>{ if(a.id !== 'dlg-again') a.addEventListener('click', obre); });
+document.getElementById('dlg-again').addEventListener('click', e=>{ e.preventDefault(); baixa(); });
+document.getElementById('dlg-x').addEventListener('click', ()=> dlg.close());
+document.getElementById('dlg-priv').addEventListener('click', ()=> dlg.close());
+document.getElementById('dlg-skip').addEventListener('click', ()=>{ dlg.close(); baixa(); });
+dlgF.addEventListener('submit', e=>{
+  e.preventDefault();
+  const d = new FormData(dlgF), emp = (d.get('empresa') || '').trim(), cor = (d.get('correu') || '').trim();
+  if(!emp || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cor) || !d.get('accepto')){ dlgErr.style.display = 'block'; return; }
+  if(FORM.url && FORM.url.indexOf('__') !== 0){
+    const p = new URLSearchParams();
+    p.append(FORM.empresa, emp); p.append(FORM.nom, (d.get('nom') || '').trim()); p.append(FORM.correu, cor);
+    p.append(FORM.telefon, (d.get('telefon') || '').trim()); p.append(FORM.maquines, d.get('maquines') || '');
+    p.append(FORM.idioma, llengua()); p.append(FORM.origen, location.hostname || 'web');
+    try{ fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: p }); }catch(_){}
+  }
+  try{ localStorage.setItem('alpha-web-dades', '1'); }catch(_){}
+  dlgF.style.display = 'none'; dlgOk.style.display = 'grid'; baixa();
+});
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c433b5baa68c4e0499f50e36ce54e00b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

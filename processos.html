@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha app · Processos de Mecanitzat</title>
+<meta name="claude:search" content="Pàgina comercial de l'app Processos de Mecanitzat (full de procés i pressupost de peces de torn i fresa) en català, castellà, francès i anglès: funcions amb captures, comparació, preus, preguntes, contacte i descàrrega de la prova.">
+<meta name="description" content="App per fer el full de procés i el pressupost de peces de torn i fresa: calcula rpm, avanços, potència i temps, i el preu per lots. Funciona sense internet, en 4 idiomes. Pagament únic.">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--navy:#1F3157;--navy2:#16243f;--amber:#F2A541;--rust:#B45309;--bg:light-dark(#FAF8F4,#10151f);--card:light-dark(#ffffff,#18202e);--ink:light-dark(#18212f,#e9edf3);--dim:light-dark(#4b5565,#a9b3c2);--line:light-dark(#dfe3e8,#2a3446);--soft:light-dark(#FDF1DF,#2a2116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:22px}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px}
+.btn.a{background:var(--amber);color:#1a1205}.btn.o{border-color:currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--navy2);color:#fff;border-bottom:3px solid var(--amber)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px "Space Grotesk",sans-serif;color:#fff;margin-right:auto}
+.logo i{width:38px;height:38px;border-radius:10px;background:var(--navy);display:grid;place-items:center;font-style:normal;color:var(--amber);font-size:26px;box-shadow:inset 0 0 0 1px #ffffff22}
+.logo b{color:var(--amber);font-weight:700}
+nav.m{display:flex;gap:18px;font-size:15px}nav.m a{text-decoration:none;opacity:.85}nav.m a:hover{opacity:1}
+.langs{display:flex;gap:2px;background:#ffffff14;border-radius:8px;padding:3px}
+.langs button{background:none;border:0;color:#fff;font:600 13px Inter,sans-serif;min-width:40px;min-height:34px;border-radius:6px;cursor:pointer;opacity:.75}
+.langs button[aria-pressed=true]{background:var(--amber);color:#1a1205;opacity:1}
+@media(max-width:860px){nav.m{display:none}}
+</style>
+<header>
+<div class="wrap">
+<a class="logo" href="#inici" aria-label="Alpha app"><i>α</i><span>Alpha <b>app</b></span></a>
+<nav class="m"><a href="./" data-t="nav0">Manteniment</a><a href="#funcions" data-t="nav1">Funcions</a><a href="#preus" data-t="nav2">Preus</a><a href="#preguntes" data-t="nav3">Preguntes</a><a href="#contacte" data-t="nav4">Contacte</a></nav>
+<div class="langs" role="group" aria-label="Idioma">
+<button data-l="ca" aria-pressed="true">CA</button><button data-l="es" aria-pressed="false">ES</button><button data-l="fr" aria-pressed="false">FR</button><button data-l="en" aria-pressed="false">EN</button>
+</div>
+</div>
+</header>
+<style>@media(max-width:420px){header .wrap{flex-wrap:nowrap!important;gap:10px!important}header .logo{font-size:18px;gap:8px;white-space:nowrap}header .lang button,header [role=group] button{padding-inline:8px!important}}.sw{background:var(--navy2);border-bottom:1px solid #ffffff22}.sw .wrap{display:flex;gap:8px;padding-block:10px}.sw a{flex:0 1 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:600;line-height:1.25;padding:10px 14px;border-radius:10px;border:1px solid #ffffff33;display:flex;align-items:center}.sw a[aria-current]{background:#F2A541;color:#18212f;border-color:#F2A541}@media(max-width:600px){.sw a{flex:1 1 0;justify-content:center;text-align:center;padding:9px 8px}}</style>
+<div class="sw"><div class="wrap"><a href="./" data-t="sw1">Manteniment del Taller</a><a href="processos.html" aria-current="page" data-t="sw2">Processos de Mecanitzat</a></div></div>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.5px}
+.hero p.l{font-size:19px;color:#dbe2ee;margin:20px 0 28px;max-width:34em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}.hero .btn.o{color:#fff}
+.hero small{display:block;margin-top:16px;color:#b9c4d6;font-size:14px}
+.shot{border-radius:12px;overflow:hidden;box-shadow:0 30px 70px #0007;border:1px solid #ffffff1f;background:#0d1117}
+.shot .bar{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#202837}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#ffffff33}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:36px}}
+</style>
+<section class="hero" id="inici">
+<div class="wrap">
+<div>
+<h1 data-t="h1">Full de procés i pressupost de peces, en minuts</h1>
+<p class="l" data-t="lead">Per a tallers de torn i fresa. Poses les fases i les operacions, i l'app calcula les revolucions, els avanços, la potència i el temps de cada operació. Després en treu el cost i el preu per lots. Funciona sense internet, en 4 idiomes.</p>
+<div class="cta">
+<a class="btn a dl" href="descarrega/processos-mecanitzat-prova.html" download="processos-mecanitzat-prova.html" data-t="cta1">Baixa la prova gratis</a>
+<a class="btn o" href="#funcions" data-t="cta2">Mira què fa</a>
+</div>
+<small data-t="cta3">30 dies de prova amb totes les funcions i fins a 10 peces. S'obre amb Chrome o Edge, a Windows, Mac o Linux.</small>
+</div>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img data-img="peca" src="img/proc-ca-peca.jpg" width="1600" height="1142" alt="Fitxa d'una peça amb el material en brut, les fases i les operacions"></div>
+</div>
+</section>
+<style>
+.facts{background:var(--navy2);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.facts div{padding:22px 18px;border-left:1px solid #ffffff1a}.facts div:first-child{border-left:0}
+.facts b{display:block;font:700 20px "Space Grotesk",sans-serif;color:var(--amber)}
+.facts span{font-size:14.5px;color:#c9d2e0}
+@media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}}
+</style>
+<section class="facts">
+<div class="wrap">
+<div><b data-t="f1t">Sense internet</b><span data-t="f1">Un sol fitxer que s'obre al navegador.</span></div>
+<div><b data-t="f2t">Pagament únic</b><span data-t="f2">Una llicència per empresa, sense quotes.</span></div>
+<div><b data-t="f3t">Càlculs comprovats</b><span data-t="f3">Fórmules de catàleg, provades amb exemples resolts.</span></div>
+<div><b data-t="f4t">4 idiomes</b><span data-t="f4">Català, castellà, francès i anglès.</span></div>
+</div>
+</section>
+<style>
+.feat{padding:80px 0 20px}
+.feat .intro{max-width:46em;margin-bottom:24px}.feat .intro p{color:var(--dim);font-size:18px;margin:14px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.row.r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.row.r .tx{order:2}
+.tx h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}.tx p{color:var(--dim);margin:0 0 14px}
+.tx ul{margin:0;padding:0;list-style:none}.tx li{padding:6px 0 6px 26px;position:relative}
+.tx li::before{content:"";position:absolute;left:2px;top:14px;width:12px;height:12px;border-radius:3px;background:var(--amber)}
+.pic{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px #0f1d3a1f;background:#fff}
+.phones{display:flex;gap:18px;justify-content:center}
+.phone{width:min(46%,250px);border-radius:30px;border:8px solid #0d1117;overflow:hidden;box-shadow:0 18px 40px #0f1d3a33;background:#0d1117}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.chips span{font-size:13.5px;padding:4px 10px;border-radius:20px;background:var(--soft);color:light-dark(#5a3500,#f4d6a8)}
+@media(max-width:900px){.row,.row.r{grid-template-columns:minmax(0,1fr);gap:24px}.row.r .tx{order:0}}
+</style>
+<section class="feat" id="funcions">
+<div class="wrap">
+<div class="intro"><h2 data-t="ft">Del plànol al preu, sense fulls de càlcul</h2><p data-t="fs">Pensada per a tallers de mecanitzat que avui fan els pressupostos amb Excel, amb la calculadora o a ull.</p></div>
+<div class="row">
+<div class="tx"><h3 data-t="a1t">Cada operació, calculada</h3>
+<p data-t="a1">Tries l'operació, poses les mides i les condicions de tall, i l'app calcula les rpm, l'avanç, les passades, la potència i el temps. Torn, fresa i trepat: refrentar, cilindrar, mandrinar, ranurar, roscar, tronçar, planejar, contornejar, buidar, trepar, escariar i roscar amb mascle.</p>
+<ul><li data-t="a1a">Proposa la Vc i l'avanç segons el material i l'eina</li><li data-t="a1b">Avisa si cal més potència de la que té la màquina o si les rpm topen amb el límit</li><li data-t="a1c">Rugositat Ra teòrica segons l'avanç i el radi de la plaqueta</li><li data-t="a1d">Vida de l'eina (Taylor): Vc econòmica i Vc de màxima producció</li></ul>
+</div>
+<div class="pic"><img data-img="operacio" src="img/proc-ca-operacio.jpg" width="1250" height="328" alt="Operació de cilindrat amb les rpm, l'avanç, la potència, la Ra i la Vc econòmica" loading="lazy"></div>
+</div>
+<div class="row r">
+<div class="tx"><h3 data-t="a2t">El pressupost per lots, amb tots els costos</h3>
+<p data-t="a2">Per a cada quantitat veus el material, la màquina, la preparació, la programació, les eines i els treballs externs, i el preu per peça amb el teu marge.</p>
+<ul><li data-t="a2a">Peces per barra i cost real del material, amb el tall i el retall</li><li data-t="a2b">Programació CAM un sol cop, rebuig previst i mínims dels externs</li><li data-t="a2c">Data de lliurament segons la feina que ja té el taller</li></ul>
+</div>
+<div class="pic"><img data-img="preu" src="img/proc-ca-preu.jpg" width="1325" height="724" alt="Costos i preu per a 1, 10, 50 i 100 peces" loading="lazy"></div>
+</div>
+<div class="row">
+<div class="tx"><h3 data-t="a3t">El full de procés, a punt per al taller</h3>
+<p data-t="a3">Un clic i imprimeixes cada fase amb les seves operacions, l'eina, la Vc, les rpm, l'avanç, les passades i el temps. Amb espai per marcar i signar.</p>
+<ul><li data-t="a3a">També l'estudi de costos i el pressupost per al client, amb les teves dades</li><li data-t="a3b">Es desa en PDF des del mateix navegador</li></ul>
+</div>
+<div class="pic"><img data-img="full" src="img/proc-ca-full.jpg" width="1375" height="822" alt="Full de procés imprès amb tres fases" loading="lazy"></div>
+</div>
+<div class="row r">
+<div class="tx"><h3 data-t="a4t">Aprèn del teu taller</h3>
+<p data-t="a4">Quan apuntes el temps real d'una fase, l'app corregeix els càlculs d'aquella màquina per als pressupostos següents.</p>
+<ul><li data-t="a4a">Calculadora del cost per hora de cada màquina</li><li data-t="a4b">Compara una fase en les altres màquines del taller</li><li data-t="a4c">Quins pressupostos guanyes i quins perds, per marge i per client</li></ul>
+</div>
+<div class="pic"><img data-img="peca" src="img/proc-ca-peca.jpg" width="1600" height="1142" alt="Fitxa d'una peça amb el material en brut, les fases i les operacions" loading="lazy"></div>
+</div>
+</div>
+</section>
+<style>
+.cmp{padding:80px 0 30px}
+.cmp table{width:100%;border-collapse:collapse;margin-top:26px;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.cmp th,.cmp td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{background:var(--navy);color:#fff;font-weight:600}
+.cmp thead th:nth-child(2){color:var(--amber)}
+.cmp tbody th{font-weight:600;width:24%}
+.cmp td.us{font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th,.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start;width:auto!important}.stack tbody th{padding-inline-start:14px}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--dim);font-weight:400}}
+</style>
+<section class="cmp">
+<div class="wrap">
+<h2 data-t="ct">Comparada amb un programa de pressupostos al núvol</h2>
+<table class="stack">
+<thead><tr><th></th><th data-t="c0a">Processos de Mecanitzat</th><th data-t="c0b">Programa al núvol habitual</th></tr></thead>
+<tbody>
+<tr><th data-t="c1">Pagament</th><td class="us" data-t="c1a">Una sola vegada per empresa</td><td data-t="c1b">Cada mes</td></tr>
+<tr><th data-t="c2">Sense internet</th><td class="us" data-t="c2a">Sí, sempre</td><td data-t="c2b">No</td></tr>
+<tr><th data-t="c3">On són les dades</th><td class="us" data-t="c3a">Al teu PC</td><td data-t="c3b">Als servidors del proveïdor</td></tr>
+<tr><th data-t="c4">Models 3D</th><td data-t="c4a">No els llegeix: poses tu les operacions i l'app les calcula</td><td data-t="c4b">Sovint sí</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<style>
+.preus{padding:70px 0}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:1100px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc{background:var(--card);border:2px solid var(--navy);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px}
+:root[data-theme=dark] .pc,.pc{border-color:light-dark(var(--navy),#3a4d74)}
+.pc.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pc .k{font-size:14px;font-weight:600;color:var(--rust)}.pc.main .k{color:var(--amber)}
+.pc .v{font:700 40px/1 "Space Grotesk",sans-serif}.pc .v small{font:500 15px Inter,sans-serif;opacity:.8}
+.pc .v em{font:500 16px Inter,sans-serif;font-style:normal;opacity:.85;margin-right:4px}
+.pc p{margin:0;color:var(--dim)}.pc.main p{color:#d5dce8}
+.note{margin-top:16px;color:var(--dim);font-size:14.5px}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>.pg.dos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}@media(max-width:860px){.pg.dos{grid-template-columns:minmax(0,1fr)}}.pc .v s{font:500 20px Inter,sans-serif;opacity:.6;margin-left:8px}</style>
+<section class="preus" id="preus">
+<div class="wrap">
+<h2 data-t="pt">Preus clars, sense quotes</h2>
+<div class="pg dos">
+<div class="pc main"><span class="k" data-t="p1k2">Llicència · preu de llançament</span><div class="v">390 € <small data-t="tax">+ IVA</small><s>490 €</s></div><p data-t="p1">Preu de llançament per als 10 primers tallers. Després, 490 € + IVA. Pagament únic per empresa, tots els PC.</p></div>
+<div class="pc"><span class="k" data-t="p2k">Les dues apps juntes</span><div class="v">990 € <small data-t="tax">+ IVA</small><s>1.280 €</s></div><p data-t="p2">Processos de Mecanitzat + Manteniment del Taller (llicència completa).</p></div>
+</div>
+<p class="note" data-t="pn">La prova gratuïta dura 30 dies, amb totes les funcions i fins a 10 peces. Després l'app queda en mode consulta: no s'esborra res i pots exportar les teves dades.</p>
+</div>
+</section>
+<style>
+.steps{padding:30px 0 70px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.st div{background:var(--soft);border-radius:14px;padding:22px}
+.st b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--amber);color:#1a1205;font:700 20px "Space Grotesk",sans-serif;margin-bottom:12px}
+.st h3{font-size:20px;margin-bottom:6px}.st p{margin:0;color:var(--dim)}
+@media(max-width:860px){.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="steps">
+<div class="wrap">
+<h2 data-t="st">Com començar</h2>
+<div class="st">
+<div><b>1</b><h3 data-t="s1t">Baixa la prova</h3><p data-t="s1">Un sol fitxer. L'obres amb Chrome o Edge i ja hi pots treballar.</p></div>
+<div><b>2</b><h3 data-t="s2t">Prova-la amb les teves peces</h3><p data-t="s2">Posa les teves màquines i el cost per hora, i fes fins a 10 peces reals amb el seu pressupost.</p></div>
+<div><b>3</b><h3 data-t="s3t">Compra la llicència</h3><p data-t="s3">Rebràs la teva còpia amb el nom de l'empresa, i les dades de la prova es conserven.</p></div>
+</div>
+</div>
+</section>
+<style>
+.faq{padding:70px 0;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.faq .wrap{max-width:900px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;min-height:44px}
+.faq details p{margin:0 0 16px;color:var(--dim)}
+</style>
+<section class="faq" id="preguntes">
+<div class="wrap">
+<h2 data-t="qt">Preguntes freqüents</h2>
+<details><summary data-t="q1">Cal internet?</summary><p data-t="r1">No. L'app és un sol fitxer que s'obre amb Chrome o Edge i funciona sense connexió.</p></details>
+<details><summary data-t="q2">On es guarden les dades?</summary><p data-t="r2">Al navegador del teu PC. Pots fer-ne còpies de seguretat en un fitxer quan vulguis. Nosaltres no les veiem mai.</p></details>
+<details><summary data-t="q3">Llegeix plànols o models 3D?</summary><p data-t="r3">No. Tu poses les fases i les operacions, com faries en un full de procés, i l'app proposa valors i ho calcula tot. Si ja tens el programa fet amb CAM, pots posar-hi el temps de cicle que et dona.</p></details>
+<details><summary data-t="q4">Les velocitats i els avanços són exactes?</summary><p data-t="r4">Són valors de càlcul a partir de fórmules de catàleg. Serveixen per pressupostar i preparar la feina, però s'han d'ajustar a la màquina, l'eina i la subjecció reals.</p></details>
+<details><summary data-t="q5">Hi puc posar les meves màquines, eines i materials?</summary><p data-t="r5">Sí. L'app porta materials habituals ja fets (acers, inoxidables, foses, alumini, llautó, plàstics, titani, Inconel) i tu hi afegeixes els teus, amb les teves màquines i eines.</p></details>
+<details><summary data-t="q6">Què passa quan s'acaba la prova?</summary><p data-t="r6">Passats els 30 dies, l'app queda en mode consulta: pots veure, imprimir i exportar totes les teves dades, però no en pots canviar. Amb la llicència hi tornes a treballar amb tot, i els impresos ja no porten la marca de prova.</p></details>
+</div>
+</section>
+<style>
+.con{background:var(--navy);color:#fff;padding:64px 0}
+.con .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.con p{color:#d5dce8;margin:12px 0 0;font-size:18px}
+.con .who{font-size:18px;line-height:1.9}.con .who a{color:var(--amber);text-decoration:none;font-weight:600}
+@media(max-width:860px){.con .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>.oth{background:var(--soft);padding:34px 0}.oth .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}.oth p{margin:0;font-size:17px}.oth b{font-family:"Space Grotesk",sans-serif}</style>
+<section class="oth">
+<div class="wrap"><p><b data-t="oth">També tenim</b> · <span data-t="othl">Manteniment del Taller: l'app de manteniment preventiu (GMAO) per a tallers i plantes industrials.</span></p><a class="btn o" href="./" data-t="othb">Veure l'app de manteniment</a></div>
+</section>
+<section class="con" id="contacte">
+<div class="wrap">
+<div><h2 data-t="kt">Parlem del teu taller</h2><p data-t="ks">T'ensenyo l'app amb una peça teva i et preparo un pressupost sense compromís.</p>
+<div class="cta" style="margin-top:22px"><a class="btn a dl" href="descarrega/processos-mecanitzat-prova.html" download="processos-mecanitzat-prova.html" data-t="cta1">Baixa la prova gratis</a></div></div>
+<div class="who"><b>Alpha Balde Kande</b><br><a href="mailto:balpha5@gmail.com">balpha5@gmail.com</a><br><a href="tel:+34689407860">+34 689 407 860</a></div>
+</div>
+</section>
+<style>
+footer{background:var(--navy2);color:#aab5c7;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<style>
+.legal{padding:40px 0;background:var(--bg);border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+.legal h2{font-size:24px;color:var(--ink);margin-bottom:12px}
+.legal dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;margin:0 0 12px}
+.legal dt{font-weight:600;color:var(--ink)}.legal dd{margin:0}
+.legal p{margin:0;max-width:60em}
+footer a{color:#d5dce8}
+</style>
+<section class="legal" id="avis-legal">
+  <div class="wrap">
+    <h2 data-t="lt">Avís legal</h2>
+    <dl>
+      <dt data-t="l1">Titular</dt><dd>Alpha Balde Kande</dd>
+      <dt>NIF</dt><dd>41026927X</dd>
+      <dt data-t="l2">Adreça</dt><dd>Avinguda Ribera de la Burgada, 28-23, 08389 Palafolls (Barcelona)</dd>
+      <dt data-t="l3">Contacte</dt><dd>balpha5@gmail.com · +34 689 407 860</dd>
+    </dl>
+    <p data-t="l4">Privacitat: aquesta web no fa servir galetes. Compta les visites de manera anònima amb Cloudflare Web Analytics, que no identifica ningú. Si omples el formulari de descàrrega, el responsable de les dades és Alpha Balde Kande. Les fem servir només per enviar-te informació sobre la prova i fer-ne el seguiment; es guarden a Formularis de Google i no es donen a ningú més. Pots demanar en qualsevol moment veure-les, corregir-les o esborrar-les escrivint a balpha5@gmail.com.</p>
+  </div>
+</section>
+<style>
+#dlg{border:0;border-radius:14px;max-height:calc(100vh - 32px);overflow:auto;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0008}
+#dlg::backdrop{background:#0b1220b3}
+#dlg form{padding:26px 26px 22px;display:grid;gap:12px}
+#dlg h2{margin:0;font:700 24px "Space Grotesk",sans-serif}
+#dlg p{margin:0;color:var(--dim);font-size:15px}
+#dlg label{display:grid;gap:4px;font-size:14px;font-weight:600}
+#dlg input[type=text],#dlg input[type=email],#dlg input[type=tel],#dlg select{font:inherit;font-weight:400;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#dlg .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;color:var(--dim)}
+#dlg .chk input{margin-top:3px;width:18px;height:18px;flex:none}
+#dlg .dlg-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:4px}
+#dlg .skip{background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font:inherit;font-size:13.5px;padding:4px 0}
+#dlg .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:26px;line-height:1;color:var(--dim);cursor:pointer}
+#dlg .err{color:#c2410c;font-size:14px;display:none}
+#dlg .ok{padding:30px 26px;display:none;gap:10px}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <button class="x" type="button" id="dlg-x" aria-label="Tanca" title="Tanca">×</button>
+  <form id="dlg-f" novalidate>
+    <h2 id="dlg-t" data-t="mT">Abans de descarregar</h2>
+    <p data-t="mS">Deixa'ns les teves dades i t'ajudarem durant els 30 dies de prova. Només les fem servir per a això.</p>
+    <label><span data-t="mE">Empresa</span><input type="text" name="empresa" autocomplete="organization" required></label>
+    <label><span data-t="mN">Nom i cognoms</span><input type="text" name="nom" autocomplete="name"></label>
+    <label><span data-t="mC">Correu electrònic</span><input type="email" name="correu" autocomplete="email" required></label>
+    <label><span data-t="mTel">Telèfon (opcional)</span><input type="tel" name="telefon" autocomplete="tel"></label>
+    <label><span data-t="mM">Quantes màquines CNC teniu?</span><select name="maquines"><option value="" data-t="mo0">Tria una opció</option><option value="1-5" data-t="mo1">D'1 a 5</option><option value="6-20" data-t="mo2">De 6 a 20</option><option value="21-50" data-t="mo3">De 21 a 50</option><option value="50+" data-t="mo4">Més de 50</option></select></label>
+    <label class="chk"><input type="checkbox" name="accepto" required><span><span data-t="mP">Accepto que Alpha app guardi aquestes dades per enviar-me informació sobre la prova i fer-ne el seguiment. Puc demanar que les esborrin quan vulgui.</span> <a href="#avis-legal" id="dlg-priv" data-t="mPl">Llegeix la privacitat</a></span></label>
+    <div class="err" id="dlg-err" role="alert" data-t="mErr">Omple l'empresa, el correu i accepta la privacitat.</div>
+    <div class="dlg-row"><button class="btn a" type="submit" data-t="mB">Descarrega la prova</button><button class="skip" type="button" id="dlg-skip" data-t="mSkip">Prefereixo descarregar sense deixar dades</button></div>
+  </form>
+  <div class="ok" id="dlg-ok"><h2 data-t="mOk">Gràcies! La descàrrega ha començat.</h2><p><a href="descarrega/processos-mecanitzat-prova.html" id="dlg-again" class="dl" download="processos-mecanitzat-prova.html" data-t="mOk2">Si no ha començat, fes clic aquí.</a></p></div>
+</dialog>
+<footer><div class="wrap"><span>© 2026 Alpha app · Alpha Balde Kande · <a href="#avis-legal" data-t="lt">Avís legal</a></span><span data-t="fo">Processos de Mecanitzat · Llicència d'ús per empresa</span></div></footer>
+<script>
+{
+const T = {ca:{}, es:{"sw1":"Mantenimiento del Taller","sw2":"Procesos de Mecanizado","nav0": "Mantenimiento", "nav1": "Funciones", "nav2": "Precios", "nav3": "Preguntas", "nav4": "Contacto", "h1": "Hoja de proceso y presupuesto de piezas, en minutos", "lead": "Para talleres de torno y fresa. Pones las fases y las operaciones, y la app calcula las revoluciones, los avances, la potencia y el tiempo de cada operación. Después saca el coste y el precio por lotes. Funciona sin internet, en 4 idiomas.", "cta1": "Descarga la prueba gratis", "cta2": "Mira qué hace", "cta3": "30 días de prueba con todas las funciones y hasta 10 piezas. Se abre con Chrome o Edge, en Windows, Mac o Linux.", "f1t": "Sin internet", "f1": "Un solo archivo que se abre en el navegador.", "f2t": "Pago único", "f2": "Una licencia por empresa, sin cuotas.", "f3t": "Cálculos comprobados", "f3": "Fórmulas de catálogo, probadas con ejemplos resueltos.", "f4t": "4 idiomas", "f4": "Catalán, castellano, francés e inglés.", "ft": "Del plano al precio, sin hojas de cálculo", "fs": "Pensada para talleres de mecanizado que hoy hacen los presupuestos con Excel, con la calculadora o a ojo.", "a1t": "Cada operación, calculada", "a1": "Eliges la operación, pones las medidas y las condiciones de corte, y la app calcula las rpm, el avance, las pasadas, la potencia y el tiempo. Torno, fresa y taladrado: refrentar, cilindrar, mandrinar, ranurar, roscar, tronzar, planear, contornear, vaciar, taladrar, escariar y roscar con macho.", "a1a": "Propone la Vc y el avance según el material y la herramienta", "a1b": "Avisa si hace falta más potencia de la que tiene la máquina o si las rpm llegan al límite", "a1c": "Rugosidad Ra teórica según el avance y el radio de la plaquita", "a1d": "Vida de la herramienta (Taylor): Vc económica y Vc de máxima producción", "a2t": "El presupuesto por lotes, con todos los costes", "a2": "Para cada cantidad ves el material, la máquina, la preparación, la programación, las herramientas y los trabajos externos, y el precio por pieza con tu margen.", "a2a": "Piezas por barra y coste real del material, con el corte y el retal", "a2b": "Programación CAM una sola vez, rechazo previsto y mínimos de los externos", "a2c": "Fecha de entrega según el trabajo que ya tiene el taller", "a3t": "La hoja de proceso, lista para el taller", "a3": "Un clic e imprimes cada fase con sus operaciones, la herramienta, la Vc, las rpm, el avance, las pasadas y el tiempo. Con espacio para marcar y firmar.", "a3a": "También el estudio de costes y el presupuesto para el cliente, con tus datos", "a3b": "Se guarda en PDF desde el mismo navegador", "a4t": "Aprende de tu taller", "a4": "Cuando apuntas el tiempo real de una fase, la app corrige los cálculos de esa máquina para los siguientes presupuestos.", "a4a": "Calculadora del coste por hora de cada máquina", "a4b": "Compara una fase en las otras máquinas del taller", "a4c": "Qué presupuestos ganas y cuáles pierdes, por margen y por cliente", "ct": "Comparada con un programa de presupuestos en la nube", "c0a": "Procesos de Mecanizado", "c0b": "Programa en la nube habitual", "c1": "Pago", "c1a": "Una sola vez por empresa", "c1b": "Cada mes", "c2": "Sin internet", "c2a": "Sí, siempre", "c2b": "No", "c3": "Dónde están los datos", "c3a": "En tu PC", "c3b": "En los servidores del proveedor", "c4": "Modelos 3D", "c4a": "No los lee: pones tú las operaciones y la app las calcula", "c4b": "A menudo sí", "pt": "Precios claros, sin cuotas", "p1k": "Licencia", "p1": "Precio de lanzamiento para los 10 primeros talleres. Después, 490 € + IVA. Pago único por empresa, todos los PC.", "p1k2": "Licencia · precio de lanzamiento", "p2k": "Las dos apps juntas", "p2": "Procesos de Mecanizado + Mantenimiento del Taller (licencia completa).", "tax": "+ IVA", "pn": "La prueba gratuita dura 30 días, con todas las funciones y hasta 10 piezas. Después la app queda en modo consulta: no se borra nada y puedes exportar tus datos.", "st": "Cómo empezar", "s1t": "Descarga la prueba", "s1": "Un solo archivo. Lo abres con Chrome o Edge y ya puedes trabajar.", "s2t": "Pruébala con tus piezas", "s2": "Pon tus máquinas y el coste por hora, y haz hasta 10 piezas reales con su presupuesto.", "s3t": "Compra la licencia", "s3": "Recibirás tu copia con el nombre de la empresa, y los datos de la prueba se conservan.", "qt": "Preguntas frecuentes", "q1": "¿Hace falta internet?", "r1": "No. La app es un solo archivo que se abre con Chrome o Edge y funciona sin conexión.", "q2": "¿Dónde se guardan los datos?", "r2": "En el navegador de tu PC. Puedes hacer copias de seguridad en un archivo cuando quieras. Nosotros no las vemos nunca.", "q3": "¿Lee planos o modelos 3D?", "r3": "No. Tú pones las fases y las operaciones, como harías en una hoja de proceso, y la app propone valores y lo calcula todo. Si ya tienes el programa hecho con CAM, puedes poner el tiempo de ciclo que te da.", "q4": "¿Las velocidades y los avances son exactos?", "r4": "Son valores de cálculo a partir de fórmulas de catálogo. Sirven para presupuestar y preparar el trabajo, pero se deben ajustar a la máquina, la herramienta y la sujeción reales.", "q5": "¿Puedo poner mis máquinas, herramientas y materiales?", "r5": "Sí. La app trae materiales habituales ya hechos (aceros, inoxidables, fundiciones, aluminio, latón, plásticos, titanio, Inconel) y tú añades los tuyos, con tus máquinas y herramientas.", "q6": "¿Qué pasa cuando se acaba la prueba?", "r6": "Pasados los 30 días, la app queda en modo consulta: puedes ver, imprimir y exportar todos tus datos, pero no cambiarlos. Con la licencia vuelves a trabajar con todo, y los impresos ya no llevan la marca de prueba.", "kt": "Hablemos de tu taller", "ks": "Te enseño la app con una pieza tuya y te preparo un presupuesto sin compromiso.", "oth": "También tenemos", "othl": "Mantenimiento del Taller: la app de mantenimiento preventivo (GMAO) para talleres y plantas industriales.", "othb": "Ver la app de mantenimiento", "fo": "Procesos de Mecanizado · Licencia de uso por empresa", "mS": "Déjanos tus datos y te ayudaremos durante los 30 días de prueba. Solo los usamos para eso.", "mM": "¿Cuántas máquinas CNC tenéis?", "mT": "Antes de descargar", "mE": "Empresa", "mN": "Nombre y apellidos", "mC": "Correo electrónico", "mTel": "Teléfono (opcional)", "mo0": "Elige una opción", "mo1": "De 1 a 5", "mo2": "De 6 a 20", "mo3": "De 21 a 50", "mo4": "Más de 50", "mP": "Acepto que Alpha app guarde estos datos para enviarme información sobre la prueba y hacer su seguimiento. Puedo pedir que los borren cuando quiera.", "mPl": "Lee la privacidad", "mB": "Descarga la prueba", "mSkip": "Prefiero descargar sin dejar datos", "mOk": "¡Gracias! La descarga ha empezado.", "mOk2": "Si no ha empezado, haz clic aquí.", "mX": "Cerrar", "mErr": "Rellena la empresa, el correo y acepta la privacidad.", "lt": "Aviso legal", "l1": "Titular", "l2": "Dirección", "l3": "Contacto", "l4": "Privacidad: esta web no usa cookies. Cuenta las visitas de forma anónima con Cloudflare Web Analytics, que no identifica a nadie. Si rellenas el formulario de descarga, el responsable de los datos es Alpha Balde Kande. Solo los usamos para enviarte información sobre la prueba y hacer su seguimiento; se guardan en Formularios de Google y no se ceden a nadie. Puedes pedir en cualquier momento verlos, corregirlos o borrarlos escribiendo a balpha5@gmail.com."}, fr:{"sw1":"Maintenance de l'atelier","sw2":"Processus d'usinage","nav0": "Maintenance", "nav1": "Fonctions", "nav2": "Tarifs", "nav3": "Questions", "nav4": "Contact", "h1": "Gamme d'usinage et devis de pièces, en quelques minutes", "lead": "Pour les ateliers de tournage et de fraisage. Vous saisissez les phases et les opérations, et l'app calcule la vitesse de rotation, les avances, la puissance et le temps de chaque opération. Elle en tire ensuite le coût et le prix par lot. Fonctionne sans internet, en 4 langues.", "cta1": "Télécharger l'essai gratuit", "cta2": "Voir ce qu'elle fait", "cta3": "30 jours d'essai avec toutes les fonctions et jusqu'à 10 pièces. S'ouvre avec Chrome ou Edge, sous Windows, Mac ou Linux.", "f1t": "Sans internet", "f1": "Un seul fichier qui s'ouvre dans le navigateur.", "f2t": "Paiement unique", "f2": "Une licence par entreprise, sans abonnement.", "f3t": "Calculs vérifiés", "f3": "Formules des catalogues, testées sur des exemples résolus.", "f4t": "4 langues", "f4": "Catalan, espagnol, français et anglais.", "ft": "Du plan au prix, sans tableur", "fs": "Conçue pour les ateliers d'usinage qui font aujourd'hui leurs devis sur Excel, à la calculatrice ou à l'estime.", "a1t": "Chaque opération, calculée", "a1": "Vous choisissez l'opération, saisissez les cotes et les conditions de coupe, et l'app calcule la vitesse de rotation, l'avance, les passes, la puissance et le temps. Tournage, fraisage et perçage : dressage, chariotage, alésage, gorge, filetage, tronçonnage, surfaçage, contournage, poche, perçage, alésage à l'alésoir et taraudage.", "a1a": "Propose Vc et avance selon la matière et l'outil", "a1b": "Avertit si la puissance dépasse celle de la machine ou si la vitesse atteint la limite", "a1c": "Rugosité Ra théorique selon l'avance et le rayon de la plaquette", "a1d": "Durée de vie de l'outil (Taylor) : Vc économique et Vc de production maximale", "a2t": "Le devis par lot, avec tous les coûts", "a2": "Pour chaque quantité, vous voyez la matière, la machine, le réglage, la programmation, les outils et la sous-traitance, et le prix par pièce avec votre marge.", "a2a": "Pièces par barre et coût réel de la matière, avec la coupe et la chute", "a2b": "Programmation FAO une seule fois, rebut prévu et minimums de la sous-traitance", "a2c": "Date de livraison selon la charge de l'atelier", "a3t": "La gamme, prête pour l'atelier", "a3": "Un clic et vous imprimez chaque phase avec ses opérations, l'outil, la Vc, la vitesse de rotation, l'avance, les passes et le temps. Avec de la place pour cocher et signer.", "a3a": "Aussi l'étude de coûts et le devis pour le client, à votre en-tête", "a3b": "Enregistrement en PDF depuis le navigateur", "a4t": "Elle apprend de votre atelier", "a4": "Quand vous notez le temps réel d'une phase, l'app corrige les calculs de cette machine pour les devis suivants.", "a4a": "Calculateur du coût horaire de chaque machine", "a4b": "Compare une phase sur les autres machines de l'atelier", "a4c": "Quels devis vous gagnez ou perdez, par marge et par client", "ct": "Comparée à un logiciel de devis en ligne", "c0a": "Processus d'usinage", "c0b": "Logiciel en ligne courant", "c1": "Paiement", "c1a": "Une seule fois par entreprise", "c1b": "Chaque mois", "c2": "Sans internet", "c2a": "Oui, toujours", "c2b": "Non", "c3": "Où sont les données", "c3a": "Sur votre PC", "c3b": "Sur les serveurs de l'éditeur", "c4": "Modèles 3D", "c4a": "Ne les lit pas : vous saisissez les opérations et l'app les calcule", "c4b": "Souvent oui", "pt": "Des prix clairs, sans abonnement", "p1k": "Licence", "p1": "Prix de lancement pour les 10 premiers ateliers. Ensuite, 490 € HT. Paiement unique par entreprise, tous les PC.", "p1k2": "Licence · prix de lancement", "p2k": "Les deux apps ensemble", "p2": "Processus d'usinage + Maintenance de l'atelier (licence complète).", "tax": "HT", "pn": "L'essai gratuit dure 30 jours, avec toutes les fonctions et jusqu'à 10 pièces. Ensuite l'app passe en lecture seule : rien n'est effacé et vous pouvez exporter vos données.", "st": "Pour commencer", "s1t": "Téléchargez l'essai", "s1": "Un seul fichier. Vous l'ouvrez avec Chrome ou Edge et c'est prêt.", "s2t": "Testez-la avec vos pièces", "s2": "Saisissez vos machines et leur coût horaire, puis faites jusqu'à 10 vraies pièces avec leur devis.", "s3t": "Achetez la licence", "s3": "Vous recevez votre copie au nom de l'entreprise, et les données de l'essai sont conservées.", "qt": "Questions fréquentes", "q1": "Faut-il internet ?", "r1": "Non. L'app est un seul fichier qui s'ouvre avec Chrome ou Edge et fonctionne hors connexion.", "q2": "Où sont enregistrées les données ?", "r2": "Dans le navigateur de votre PC. Vous pouvez en faire une sauvegarde dans un fichier quand vous voulez. Nous ne les voyons jamais.", "q3": "Lit-elle les plans ou les modèles 3D ?", "r3": "Non. Vous saisissez les phases et les opérations, comme sur une gamme, et l'app propose des valeurs et calcule tout. Si le programme est déjà fait en FAO, vous pouvez saisir le temps de cycle qu'elle donne.", "q4": "Les vitesses et avances sont-elles exactes ?", "r4": "Ce sont des valeurs calculées avec les formules des catalogues. Elles servent à chiffrer et à préparer le travail, mais doivent être ajustées à la machine, à l'outil et au bridage réels.", "q5": "Puis-je saisir mes machines, outils et matières ?", "r5": "Oui. L'app contient déjà les matières courantes (aciers, inox, fontes, aluminium, laiton, plastiques, titane, Inconel) et vous ajoutez les vôtres, avec vos machines et vos outils.", "q6": "Que se passe-t-il à la fin de l'essai ?", "r6": "Après 30 jours, l'app passe en lecture seule : vous pouvez consulter, imprimer et exporter toutes vos données, mais pas les modifier. Avec la licence, tout redevient disponible et les impressions ne portent plus la mention d'essai.", "kt": "Parlons de votre atelier", "ks": "Je vous montre l'app avec l'une de vos pièces et je vous prépare un devis sans engagement.", "oth": "Nous proposons aussi", "othl": "Maintenance de l'atelier : l'app de maintenance préventive (GMAO) pour ateliers et sites industriels.", "othb": "Voir l'app de maintenance", "fo": "Processus d'usinage · Licence d'utilisation par entreprise", "mS": "Laissez-nous vos coordonnées et nous vous aiderons pendant les 30 jours d'essai. Nous ne les utilisons que pour cela.", "mM": "Combien de machines CNC avez-vous ?", "mT": "Avant de télécharger", "mE": "Entreprise", "mN": "Nom et prénom", "mC": "Adresse e-mail", "mTel": "Téléphone (facultatif)", "mo0": "Choisissez une option", "mo1": "De 1 à 5", "mo2": "De 6 à 20", "mo3": "De 21 à 50", "mo4": "Plus de 50", "mP": "J'accepte qu'Alpha app conserve ces données pour m'envoyer des informations sur l'essai et en assurer le suivi. Je peux demander leur suppression à tout moment.", "mPl": "Lire la politique de confidentialité", "mB": "Télécharger l'essai", "mSkip": "Je préfère télécharger sans laisser mes coordonnées", "mOk": "Merci ! Le téléchargement a commencé.", "mOk2": "S'il n'a pas commencé, cliquez ici.", "mX": "Fermer", "mErr": "Indiquez l'entreprise, l'e-mail et acceptez la politique de confidentialité.", "lt": "Mentions légales", "l1": "Éditeur", "l2": "Adresse", "l3": "Contact", "l4": "Confidentialité : ce site n'utilise pas de cookies. Il compte les visites de façon anonyme avec Cloudflare Web Analytics, qui n'identifie personne. Si vous remplissez le formulaire de téléchargement, le responsable des données est Alpha Balde Kande. Elles servent uniquement à vous envoyer des informations sur l'essai et à en assurer le suivi ; elles sont conservées dans Google Forms et ne sont transmises à personne. Vous pouvez à tout moment demander à les consulter, les corriger ou les effacer en écrivant à balpha5@gmail.com."}, en:{"sw1":"Workshop Maintenance","sw2":"Machining Processes","nav0": "Maintenance", "nav1": "Features", "nav2": "Pricing", "nav3": "FAQ", "nav4": "Contact", "h1": "Process sheets and part quotes, in minutes", "lead": "For turning and milling shops. You enter the set-ups and operations, and the app works out the spindle speed, feeds, power and time for each operation. Then it gives you the cost and the price per batch. Works offline, in 4 languages.", "cta1": "Download the free trial", "cta2": "See what it does", "cta3": "30-day trial with every feature and up to 10 parts. Opens in Chrome or Edge, on Windows, Mac or Linux.", "f1t": "Works offline", "f1": "A single file that opens in your browser.", "f2t": "One-off payment", "f2": "One licence per company, no subscription.", "f3t": "Checked calculations", "f3": "Tooling-catalogue formulas, tested against worked examples.", "f4t": "4 languages", "f4": "Catalan, Spanish, French and English.", "ft": "From drawing to price, without spreadsheets", "fs": "Built for machine shops that quote today with Excel, a calculator or by gut feeling.", "a1t": "Every operation, calculated", "a1": "You pick the operation, enter the dimensions and cutting data, and the app works out rpm, feed, number of passes, power and time. Turning, milling and drilling: facing, OD turning, boring, grooving, threading, parting off, face milling, contouring, pocketing, drilling, reaming and tapping.", "a1a": "Suggests cutting speed and feed for the material and tool", "a1b": "Warns you if the power needed is more than the machine has, or if rpm hit the limit", "a1c": "Theoretical Ra from feed and insert nose radius", "a1d": "Tool life (Taylor): economic cutting speed and maximum-output speed", "a2t": "Batch quotes with every cost included", "a2": "For each quantity you see material, machine time, set-up, programming, tooling and outside work, plus the price per part with your margin.", "a2a": "Parts per bar and real material cost, including kerf and bar end", "a2b": "CAM programming charged once, expected scrap and outside-work minimums", "a2c": "Delivery date based on the work already in the shop", "a3t": "The process sheet, ready for the shop floor", "a3": "One click prints every set-up with its operations, tool, cutting speed, rpm, feed, passes and time, with room to tick off and sign.", "a3a": "Also the cost study and the customer quote, under your letterhead", "a3b": "Save as PDF straight from the browser", "a4t": "It learns from your shop", "a4": "When you record the actual time of a set-up, the app corrects that machine's calculations for future quotes.", "a4a": "Hourly-rate calculator for each machine", "a4b": "Compares a set-up on the other machines in the shop", "a4c": "Which quotes you win and lose, by margin and by customer", "ct": "Compared with a cloud quoting tool", "c0a": "Machining Processes", "c0b": "Typical cloud tool", "c1": "Payment", "c1a": "Once per company", "c1b": "Every month", "c2": "Works offline", "c2a": "Yes, always", "c2b": "No", "c3": "Where your data lives", "c3a": "On your PC", "c3b": "On the vendor's servers", "c4": "3D models", "c4a": "Not read: you enter the operations and the app calculates them", "c4b": "Often yes", "pt": "Clear prices, no subscription", "p1k": "Licence", "p1": "Launch price for the first 10 shops. After that, €490 + VAT. One-off payment per company, every PC.", "p1k2": "Licence · launch price", "p2k": "Both apps together", "p2": "Machining Processes + Workshop Maintenance (full licence).", "tax": "+ VAT", "pn": "The free trial lasts 30 days, with every feature and up to 10 parts. After that the app becomes read-only: nothing is deleted and you can export your data.", "st": "How to start", "s1t": "Download the trial", "s1": "A single file. Open it in Chrome or Edge and start working.", "s2t": "Try it with your parts", "s2": "Enter your machines and hourly rates, then do up to 10 real parts with their quotes.", "s3t": "Buy the licence", "s3": "You get your own copy with your company name, and your trial data is kept.", "qt": "Frequently asked questions", "q1": "Do I need internet?", "r1": "No. The app is a single file that opens in Chrome or Edge and works without a connection.", "q2": "Where is my data stored?", "r2": "In the browser on your PC. You can back it up to a file whenever you like. We never see it.", "q3": "Does it read drawings or 3D models?", "r3": "No. You enter the set-ups and operations as you would on a process sheet, and the app suggests values and calculates everything. If the program is already done in CAM, you can enter the cycle time it gives you.", "q4": "Are the speeds and feeds exact?", "r4": "They are calculated with tooling-catalogue formulas. They are for quoting and planning the job, and must be adjusted to the real machine, tool and workholding.", "q5": "Can I add my own machines, tools and materials?", "r5": "Yes. The app comes with common materials (steels, stainless, cast irons, aluminium, brass, plastics, titanium, Inconel) and you add your own, together with your machines and tools.", "q6": "What happens when the trial ends?", "r6": "After 30 days the app becomes read-only: you can view, print and export all your data, but not change it. With the licence everything works again, and printouts no longer carry the trial mark.", "kt": "Let's talk about your shop", "ks": "I'll show you the app with one of your own parts and send you a no-obligation quote.", "oth": "We also make", "othl": "Workshop Maintenance: the preventive maintenance app (CMMS) for workshops and industrial plants.", "othb": "See the maintenance app", "fo": "Machining Processes · Licence per company", "mS": "Leave us your details and we'll help you during the 30-day trial. We use them for nothing else.", "mM": "How many CNC machines do you have?", "mT": "Before you download", "mE": "Company", "mN": "Full name", "mC": "Email", "mTel": "Phone (optional)", "mo0": "Choose an option", "mo1": "1 to 5", "mo2": "6 to 20", "mo3": "21 to 50", "mo4": "More than 50", "mP": "I agree that Alpha app may keep these details to send me information about the trial and follow up on it. I can ask for them to be deleted at any time.", "mPl": "Read the privacy notice", "mB": "Download the trial", "mSkip": "I'd rather download without leaving my details", "mOk": "Thank you! Your download has started.", "mOk2": "If it hasn't started, click here.", "mX": "Close", "mErr": "Fill in the company and email, and accept the privacy notice.", "lt": "Legal notice", "l1": "Owner", "l2": "Address", "l3": "Contact", "l4": "Privacy: this website uses no cookies. It counts visits anonymously with Cloudflare Web Analytics, which identifies no one. If you fill in the download form, the data controller is Alpha Balde Kande. We use your details only to send you information about the trial and follow up on it; they are stored in Google Forms and shared with no one. You can ask at any time to see, correct or delete them by writing to balpha5@gmail.com."}};
+const TITLE = {"ca": "Alpha app · Processos de Mecanitzat", "es": "Alpha app · Procesos de Mecanizado", "fr": "Alpha app · Processus d'usinage", "en": "Alpha app · Machining Processes"};
+const ALT = {"ca": {"peca": "Fitxa d'una peça amb el material en brut, les fases i les operacions", "operacio": "Operació de cilindrat amb les rpm, l'avanç, la potència, la Ra i la Vc econòmica", "preu": "Costos i preu per a 1, 10, 50 i 100 peces", "full": "Full de procés imprès amb tres fases"}, "es": {"peca": "Ficha de una pieza con el material en bruto, las fases y las operaciones", "operacio": "Operación de cilindrado con las rpm, el avance, la potencia, la Ra y la Vc económica", "preu": "Costes y precio para 1, 10, 50 y 100 piezas", "full": "Hoja de proceso impresa con tres fases"}, "fr": {"peca": "Fiche d'une pièce avec le brut, les phases et les opérations", "operacio": "Opération de chariotage avec la vitesse, l'avance, la puissance, la Ra et la Vc économique", "preu": "Coûts et prix pour 1, 10, 50 et 100 pièces", "full": "Gamme imprimée avec trois phases"}, "en": {"peca": "Part record with raw stock, set-ups and operations", "operacio": "OD turning operation with rpm, feed, power, Ra and economic cutting speed", "preu": "Costs and price for 1, 10, 50 and 100 parts", "full": "Printed process sheet with three set-ups"}};
+const FILE = {"ca": "processos-mecanitzat-prova.html", "es": "procesos-mecanizado-prueba.html", "fr": "processus-usinage-essai.html", "en": "machining-processes-trial.html"};
+const ARXIU = 'descarrega/processos-mecanitzat-prova.html';
+const els = [...document.querySelectorAll('[data-t]')];
+els.forEach(e=>{ T.ca[e.dataset.t] = T.ca[e.dataset.t] || e.textContent; });
+const imgs = [...document.querySelectorAll('img[data-img]')];
+function posa(l){
+  if(!T[l]) l = 'ca';
+  document.documentElement.lang = l; document.title = TITLE[l];
+  els.forEach(e=>{ const v = T[l][e.dataset.t] || T.ca[e.dataset.t]; if(v) e.textContent = v; });
+  imgs.forEach(i=>{ i.src = 'img/proc-' + l + '-' + i.dataset.img + '.jpg'; i.alt = ALT[l][i.dataset.img]; });
+  document.querySelectorAll('a.dl').forEach(a=> a.setAttribute('download', FILE[l]));
+  document.querySelectorAll('.cmp tbody tr').forEach(r=>{ const td = r.querySelectorAll('td'); if(td[0]) td[0].dataset.l = T[l].c0a || T.ca.c0a; if(td[1]) td[1].dataset.l = T[l].c0b || T.ca.c0b; });
+  document.querySelectorAll('.langs button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  try{ localStorage.setItem('alpha-web-lang', l); }catch(e){}
+}
+document.querySelectorAll('.langs button').forEach(b=> b.addEventListener('click', ()=>{ posa(b.dataset.l); if(location.hash.length <= 3) history.replaceState(null, '', '#' + b.dataset.l); }));
+let l0 = (location.hash || '').slice(1);
+if(!T[l0]){ try{ l0 = localStorage.getItem('alpha-web-lang') || ''; }catch(e){ l0 = ''; } }
+if(!T[l0]){ const n = (navigator.language || 'ca').slice(0,2).toLowerCase(); l0 = T[n] ? n : (n === 'ca' ? 'ca' : 'en'); }
+posa(l0);
+
+// ---- Descàrrega amb formulari opcional (el mateix formulari que el Manteniment; l'origen diu de quina app és) ----
+const FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSeWwByajQ9cS8ygV_lTmhAe3fOBvzxzDVU9BJfUSdXqkFA9nA/formResponse', empresa: 'entry.1221224454', nom: 'entry.992047156', correu: 'entry.1934368138', telefon: 'entry.115021684', maquines: 'entry.161091088', idioma: 'entry.1084325366', origen: 'entry.857811657' };
+const dlg = document.getElementById('dlg'), dlgF = document.getElementById('dlg-f'), dlgOk = document.getElementById('dlg-ok'), dlgErr = document.getElementById('dlg-err');
+function llengua(){ return document.documentElement.lang || 'ca'; }
+function compta(){ // compta una descàrrega de la prova de Processos (pàgina buida amb el comptador anònim)
+  try{ const f = document.createElement('iframe'); f.hidden = true; f.title = ''; f.src = 'descarrega/baixada-processos.html?l=' + llengua(); document.body.appendChild(f); setTimeout(()=> f.remove(), 15000); }catch(e){}
+}
+function baixa(){
+  const a = document.createElement('a'); a.href = ARXIU; a.setAttribute('download', FILE[llengua()] || FILE.ca);
+  document.body.appendChild(a); a.click(); a.remove(); compta();
+}
+function obre(e){
+  e.preventDefault();
+  let ja = false; try{ ja = localStorage.getItem('alpha-web-dades-proc') === '1'; }catch(_){}
+  if(ja || typeof dlg.showModal !== 'function'){ baixa(); return; }
+  dlgF.style.display = ''; dlgOk.style.display = 'none'; dlgErr.style.display = 'none';
+  dlg.showModal(); setTimeout(()=>{ const i = dlgF.querySelector('input'); if(i) i.focus(); }, 30);
+}
+document.querySelectorAll('a.dl').forEach(a=>{ if(a.id !== 'dlg-again') a.addEventListener('click', obre); });
+document.getElementById('dlg-again').addEventListener('click', e=>{ e.preventDefault(); baixa(); });
+document.getElementById('dlg-x').addEventListener('click', ()=> dlg.close());
+document.getElementById('dlg-priv').addEventListener('click', ()=> dlg.close());
+document.getElementById('dlg-skip').addEventListener('click', ()=>{ dlg.close(); baixa(); });
+dlgF.addEventListener('submit', e=>{
+  e.preventDefault();
+  const d = new FormData(dlgF), emp = (d.get('empresa') || '').trim(), cor = (d.get('correu') || '').trim();
+  if(!emp || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cor) || !d.get('accepto')){ dlgErr.style.display = 'block'; return; }
+  if(FORM.url && FORM.url.indexOf('__') !== 0){
+    const p = new URLSearchParams();
+    p.append(FORM.empresa, emp); p.append(FORM.nom, (d.get('nom') || '').trim()); p.append(FORM.correu, cor);
+    p.append(FORM.telefon, (d.get('telefon') || '').trim()); p.append(FORM.maquines, d.get('maquines') || '');
+    p.append(FORM.idioma, llengua()); p.append(FORM.origen, 'Processos de Mecanitzat · ' + (location.hostname || 'web'));
+    try{ fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: p }); }catch(_){}
+  }
+  try{ localStorage.setItem('alpha-web-dades-proc', '1'); }catch(_){}
+  dlgF.style.display = 'none'; dlgOk.style.display = 'grid'; baixa();
+});
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c433b5baa68c4e0499f50e36ce54e00b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1720">
+<title>Revisió de màquina — Alpha app</title>
+<style>
+:root{--bg:#0f1720;--panel:#16212d;--line:#263545;--text:#e6edf3;--dim:#9fb0c0;--amber:#f5a623;--green:#3fb950;--red:#f85149;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2px solid var(--amber);background:#111b26;position:sticky;top:0;z-index:5}
+header img{height:34px}
+header .t{flex:1;min-width:0}
+header .t b{display:block;font-size:15px}
+header .t span{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select.lang{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px}
+main{padding:14px;max-width:560px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 4px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:10px}
+.prog{display:block;width:100%;text-align:left;background:#1c2a38;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;margin:6px 0;font-size:15px}
+.prog small{display:block;color:var(--dim);font-size:12px}
+label{display:block;font-size:12px;color:var(--dim);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+input,textarea{width:100%;background:#0c141c;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:10px;font-size:16px}
+textarea{min-height:70px}
+.row{display:flex;gap:8px;align-items:center}
+.row input[type=checkbox]{width:22px;height:22px}
+.btn{display:block;width:100%;border:0;border-radius:9px;padding:14px;font-size:16px;font-weight:700;margin-top:12px;cursor:pointer}
+.btn.amber{background:var(--amber);color:#1a1200}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.green{background:var(--green);color:#04210b}
+.msg{padding:10px;border-radius:8px;margin:10px 0;font-size:14px}
+.msg.ok{background:#0f2e19;border:1px solid #1f6f3a}
+.msg.err{background:#3a1414;border:1px solid #7a2626}
+.hint{font-size:12.5px;color:var(--dim);margin-top:6px}
+.cua li{margin:4px 0;font-size:13.5px}
+code{word-break:break-all;font-size:11px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTcgNjQiIHdpZHRoPSIxMDI4IiBoZWlnaHQ9IjI1NiI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMxRjMxNTciLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNNDQgMTcgQzQxIDMyIDM1IDQ2IDI0IDQ2IEMxNiA0NiAxMiA0MCAxMiAzMiBDMTIgMjQgMTcgMTggMjQgMTggQzM0IDE4IDM5IDMyIDQ3IDQ3IiBmaWxsPSJub25lIiBzdHJva2U9IiNGMkE1NDEiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iNDgiIHk9IjExIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiByeD0iMS41IiBmaWxsPSIjRkZGRkZGIi8+PHBhdGggZD0iTTc4LjE4MDE3NTc4MTI1IDQ2LjlIODQuODI2NjYwMTU2MjVMODYuOTg4NzY5NTMxMjUgNDAuMzkzNjUyMzQzNzVIOTguMTM5NjQ4NDM3NUwxMDAuMjIxNjc5Njg3NSA0Ni45SDEwNy4wNDgzMzk4NDM3NUw5Ni41NzgxMjUgMTcuMDcwODk4NDM3NUg4OC42NTAzOTA2MjVaTTg4LjY1MDM5MDYyNSAzNS40Njg4NDc2NTYyNSA4OS42NzEzODY3MTg3NSAzMi4zODU4Mzk4NDM3NUM5MC42MzIzMjQyMTg3NSAyOS4zNDI4NzEwOTM3NSA5MS41NTMyMjI2NTYyNSAyNi4yOTk5MDIzNDM3NSA5Mi42MzQyNzczNDM3NSAyMi41OTYyODkwNjI1QzkzLjY5NTMxMjUgMjYuMjk5OTAyMzQzNzUgOTQuNjE2MjEwOTM3NSAyOS4zNDI4NzEwOTM3NSA5NS41MzcxMDkzNzUgMzIuMzg1ODM5ODQzNzVMOTYuNTM4MDg1OTM3NSAzNS40Njg4NDc2NTYyNVpNMTE0LjAwNjMyODEyNSAxNy4wNzA4OTg0Mzc1SDEwOC4xMDA1NjY0MDYyNVY0Ni45SDExNC4wMDYzMjgxMjVaTTExNi45NDAzOTA2MjQ5OTk5OSA1NS4yNjgxNjQwNjI1SDEyMi44NDYxNTIzNDM3NDk5OVY0My43MzY5MTQwNjI1SDEyMi45MDYyMTA5Mzc0OTk5OUMxMjQuMTI3NDAyMzQzNzQ5OTkgNDYuMTE5MjM4MjgxMjUgMTI2LjI2OTQ5MjE4NzQ5OTk5IDQ3LjM0MDQyOTY4NzUgMTI5LjA1MjIwNzAzMTI1IDQ3LjM0MDQyOTY4NzVDMTM0LjU3NzU5NzY1NjI1IDQ3LjM0MDQyOTY4NzUgMTM4LjIwMTEzMjgxMjUgNDIuOTM2MTMyODEyNSAxMzguMjAxMTMyODEyNSAzNi4zMDk2Njc5Njg3NUMxMzguMjAxMTMyODEyNSAyOS44MjMzMzk4NDM3NSAxMzQuNDk3NTE5NTMxMjUgMjUuMzE4OTQ1MzEyNSAxMjkuMDkyMjQ2MDkzNzUgMjUuMzE4OTQ1MzEyNUMxMjYuMzQ5NTcwMzEyNDk5OTkgMjUuMzE4OTQ1MzEyNSAxMjQuMTI3NDAyMzQzNzQ5OTkgMjYuNDIwMDE5NTMxMjUgMTIyLjgyNjEzMjgxMjQ5OTk5IDI4LjYyMjE2Nzk2ODc1SDEyMi43NjYwNzQyMTg3NDk5OVYyNS43NTkzNzVIMTE2Ljk0MDM5MDYyNDk5OTk5Wk0xMjcuNTMwNzIyNjU2MjQ5OTkgNDIuNTM1NzQyMTg3NUMxMjQuNTQ3ODEyNDk5OTk5OTkgNDIuNTM1NzQyMTg3NSAxMjIuNTY1ODc4OTA2MjQ5OTkgNDAuMDkzMzU5Mzc1IDEyMi41NjU4Nzg5MDYyNDk5OSAzNi4zMDk2Njc5Njg3NUMxMjIuNTY1ODc4OTA2MjQ5OTkgMzIuNTQ1OTk2MDkzNzUgMTI0LjU0NzgxMjQ5OTk5OTk5IDMwLjA4MzU5Mzc1IDEyNy41MzA3MjI2NTYyNDk5OSAzMC4wODM1OTM3NUMxMzAuMzkzNTE1NjI1IDMwLjA4MzU5Mzc1IDEzMi4yNTUzMzIwMzEyNSAzMi4zNDU4MDA3ODEyNSAxMzIuMjU1MzMyMDMxMjUgMzYuMzA5NjY3OTY4NzVDMTMyLjI1NTMzMjAzMTI1IDQwLjI3MzUzNTE1NjI1IDEzMC4zOTM1MTU2MjUgNDIuNTM1NzQyMTg3NSAxMjcuNTMwNzIyNjU2MjQ5OTkgNDIuNTM1NzQyMTg3NVpNMTQ2LjEyMDA1ODU5Mzc1IDM1LjE0ODUzNTE1NjI1QzE0Ni4xMjAwNTg1OTM3NSAzMS44NjUzMzIwMzEyNSAxNDcuODIxNzE4NzUgMzAuNDAzOTA2MjUgMTUwLjI2NDEwMTU2MjUgMzAuNDAzOTA2MjVDMTUyLjcyNjUwMzkwNjI1IDMwLjQwMzkwNjI1IDE1NC4xNDc4OTA2MjUgMzEuOTA1MzcxMDkzNzUgMTU0LjE0Nzg5MDYyNSAzNC43NDgxNDQ1MzEyNVY0Ni45SDE2MC4wMzM2MzI4MTI1VjMzLjY2NzA4OTg0Mzc1QzE2MC4wMzM2MzI4MTI1IDI4LjMyMTg3NSAxNTcuMTMwODAwNzgxMjUgMjUuMzE4OTQ1MzEyNSAxNTIuNjI2NDA2MjUgMjUuMzE4OTQ1MzEyNUMxNDkuNjQzNDk2MDkzNzUgMjUuMzE4OTQ1MzEyNSAxNDcuNTQxNDQ1MzEyNSAyNi42MjAyMTQ4NDM3NSAxNDYuMTIwMDU4NTkzNzUgMjguOTQyNDgwNDY4NzVWMTcuMDcwODk4NDM3NUgxNDAuMjE0Mjk2ODc1VjQ2LjlIMTQ2LjEyMDA1ODU5Mzc1Wk0xNjkuNDU0MDIzNDM3NSA0Ny4yNjAzNTE1NjI1QzE3Mi42OTcxODc1IDQ3LjI2MDM1MTU2MjUgMTc0LjUxODk2NDg0Mzc1IDQ1Ljk3OTEwMTU2MjUgMTc1LjY0MDA1ODU5Mzc1IDQzLjkxNzA4OTg0Mzc1SDE3NS43MjAxMzY3MTg3NVY0Ni45SDE4MS40ODU3NjE3MTg3NVYzMi41NjYwMTU2MjVDMTgxLjQ4NTc2MTcxODc1IDI4LjA0MTYwMTU2MjUgMTc4LjE2MjUxOTUzMTI1IDI1LjMxODk0NTMxMjUgMTcyLjM3Njg3NSAyNS4zMTg5NDUzMTI1QzE2Ni41NzEyMTA5Mzc1IDI1LjMxODk0NTMxMjUgMTYzLjEyNzg1MTU2MjUgMjguMDgxNjQwNjI1IDE2Mi44Njc1OTc2NTYyNSAzMi40NDU4OTg0Mzc1SDE2OC40MTMwMDc4MTI1QzE2OC41NTMxNDQ1MzEyNSAzMC44MjQzMTY0MDYyNSAxNjkuOTk0NTUwNzgxMjUgMjkuNzAzMjIyNjU2MjUgMTcyLjE5NjY5OTIxODc1IDI5LjcwMzIyMjY1NjI1QzE3NC4zNTg4MDg1OTM3NSAyOS43MDMyMjI2NTYyNSAxNzUuNjYwMDc4MTI1IDMwLjc4NDI3NzM0Mzc1IDE3NS42NjAwNzgxMjUgMzIuMzQ1ODAwNzgxMjVWMzIuNDg1OTM3NUMxNzUuNjYwMDc4MTI1IDMzLjg0NzI2NTYyNSAxNzQuMjk4NzUgMzQuMDI3NDQxNDA2MjUgMTcwLjQzNDk4MDQ2ODc1IDM0LjQwNzgxMjVDMTY2LjAzMDY4MzU5Mzc1IDM0LjgwODIwMzEyNSAxNjIuMTg2OTMzNTkzNzUgMzYuMTY5NTMxMjUgMTYyLjE4NjkzMzU5Mzc1IDQwLjkzNDE3OTY4NzVDMTYyLjE4NjkzMzU5Mzc1IDQ1LjE1ODMwMDc4MTI1IDE2NS4yMjk5MDIzNDM3NSA0Ny4yNjAzNTE1NjI1IDE2OS40NTQwMjM0Mzc1IDQ3LjI2MDM1MTU2MjVaTTE3MS4wOTU2MjUgNDMuMTU2MzQ3NjU2MjVDMTY5LjExMzY5MTQwNjI1IDQzLjE1NjM0NzY1NjI1IDE2Ny44MzI0NDE0MDYyNSA0Mi4yNzU0ODgyODEyNSAxNjcuODMyNDQxNDA2MjUgNDAuNzc0MDIzNDM3NUMxNjcuODMyNDQxNDA2MjUgMzkuMDkyMzgyODEyNSAxNjkuNDM0MDAzOTA2MjUgMzguMzExNjIxMDkzNzUgMTcxLjQ1NTk3NjU2MjUgMzguMDExMzI4MTI1QzE3My4zNTc4MzIwMzEyNSAzNy43MTEwMzUxNTYyNSAxNzUuMDE5NDUzMTI1IDM3LjQzMDc2MTcxODc1IDE3NS43MDAxMTcxODc1IDM3LjA1MDM5MDYyNVYzOS4xNzI0NjA5Mzc1QzE3NS43MDAxMTcxODc1IDQxLjQ1NDY4NzUgMTczLjkzODM5ODQzNzUgNDMuMTU2MzQ3NjU2MjUgMTcxLjA5NTYyNSA0My4xNTYzNDc2NTYyNVoiIGZpbGw9IiNGRkZGRkYiLz48cGF0aCBkPSJNMTk4LjM5NjQwNjI1IDQ3LjI0MDMzMjAzMTI1QzIwMi4wMzk5NjA5Mzc1IDQ3LjI0MDMzMjAzMTI1IDIwMy43NjE2NDA2MjUgNDUuNTk4NzMwNDY4NzUgMjA0LjY0MjUgNDMuODk3MDcwMzEyNUgyMDQuNzIyNTc4MTI1VjQ2LjlIMjA4Ljg4NjY0MDYyNVYzMi40MDU4NTkzNzVDMjA4Ljg4NjY0MDYyNSAyOC4xMDE2NjAxNTYyNSAyMDUuNzAzNTM1MTU2MjUgMjUuMzM4OTY0ODQzNzUgMjAwLjQ5ODQ1NzAzMTI1IDI1LjMzODk2NDg0Mzc1QzE5NS4yMTMzMDA3ODEyNSAyNS4zMzg5NjQ4NDM3NSAxOTEuNzg5OTYwOTM3NSAyOC4xODE3MzgyODEyNSAxOTEuNTg5NzY1NjI1IDMyLjIwNTY2NDA2MjVIMTk1LjczMzgwODU5Mzc1QzE5NS44OTM5NjQ4NDM3NSAzMC4yNjM3Njk1MzEyNSAxOTcuNzM1NzYxNzE4NzUgMjguODAyMzQzNzUgMjAwLjQzODM5ODQzNzUgMjguODAyMzQzNzVDMjAzLjEyMTAxNTYyNSAyOC44MDIzNDM3NSAyMDQuNzAyNTU4NTkzNzUgMzAuMjgzNzg5MDYyNSAyMDQuNzAyNTU4NTkzNzUgMzIuMzI1NzgxMjVWMzIuNTA1OTU3MDMxMjVDMjA0LjcwMjU1ODU5Mzc1IDM0LjA0NzQ2MDkzNzUgMjAzLjM4MTI2OTUzMTI1IDM0LjAwNzQyMTg3NSAxOTkuNDE3NDAyMzQzNzUgMzQuNDg3ODkwNjI1QzE5NS4xMTMyMDMxMjUgMzQuOTg4Mzc4OTA2MjUgMTkxLjA2OTI1NzgxMjUgMzYuMDI5Mzk0NTMxMjUgMTkxLjA2OTI1NzgxMjUgNDAuODU0MTAxNTYyNUMxOTEuMDY5MjU3ODEyNSA0NS4wNzgyMjI2NTYyNSAxOTQuMTkyMzA0Njg3NSA0Ny4yNDAzMzIwMzEyNSAxOTguMzk2NDA2MjUgNDcuMjQwMzMyMDMxMjVaTTE5OS4yNTcyNDYwOTM3NSA0My44MzcwMTE3MTg3NUMxOTYuNzk0ODQzNzUgNDMuODM3MDExNzE4NzUgMTk1LjI3MzM1OTM3NSA0Mi43NTU5NTcwMzEyNSAxOTUuMjczMzU5Mzc1IDQwLjkzNDE3OTY4NzVDMTk1LjI3MzM1OTM3NSAzOC43OTIwODk4NDM3NSAxOTcuMzU1MzkwNjI1IDM3Ljk3MTI4OTA2MjUgMTk5LjY1NzYzNjcxODc1IDM3LjYzMDk1NzAzMTI1QzIwMS44OTk4MjQyMTg3NSAzNy4zMTA2NDQ1MzEyNSAyMDQuMTQyMDExNzE4NzUgMzYuOTcwMzEyNSAyMDQuNzIyNTc4MTI1IDM2LjUwOTg2MzI4MTI1VjM4Ljk5MjI4NTE1NjI1QzIwNC43MjI1NzgxMjUgNDEuNTk0ODI0MjE4NzUgMjAyLjk4MDg3ODkwNjI1IDQzLjgzNzAxMTcxODc1IDE5OS4yNTcyNDYwOTM3NSA0My44MzcwMTE3MTg3NVpNMjEyLjQyMTI4OTA2MjUwMDAyIDU1LjI2ODE2NDA2MjVIMjE2LjY0NTQxMDE1NjI1MDAyVjQzLjcxNjg5NDUzMTI1SDIxNi43MDU0Njg3NTAwMDAwMkMyMTguMTI2ODU1NDY4NzUwMDIgNDYuMTM5MjU3ODEyNSAyMjAuMzg5MDYyNTAwMDAwMDIgNDcuMzIwNDEwMTU2MjUgMjIzLjE1MTc1NzgxMjUwMDAyIDQ3LjMyMDQxMDE1NjI1QzIyOC42NTcxMjg5MDYyNTAwMiA0Ny4zMjA0MTAxNTYyNSAyMzIuMzIwNzAzMTI1MDAwMDIgNDIuODc2MDc0MjE4NzUgMjMyLjMyMDcwMzEyNTAwMDAyIDM2LjMyOTY4NzVDMjMyLjMyMDcwMzEyNTAwMDAyIDI5LjgwMzMyMDMxMjUgMjI4LjYzNzEwOTM3NTAwMDAyIDI1LjMzODk2NDg0Mzc1IDIyMy4xNzE3NzczNDM3NTAwMiAyNS4zMzg5NjQ4NDM3NUMyMjAuNDI5MTAxNTYyNTAwMDIgMjUuMzM4OTY0ODQzNzUgMjE3Ljk2NjY5OTIxODc1MDAyIDI2LjQ4MDA3ODEyNSAyMTYuNjI1MzkwNjI1MDAwMDIgMjguODAyMzQzNzVIMjE2LjU2NTMzMjAzMTI1MDAyVjI1Ljc1OTM3NUgyMTIuNDIxMjg5MDYyNTAwMDJaTTIyMi4yOTA5MTc5Njg3NTAwMiA0My42NzY4NTU0Njg3NUMyMTguNjg3NDAyMzQzNzUwMDIgNDMuNjc2ODU1NDY4NzUgMjE2LjM2NTEzNjcxODc1MDAyIDQwLjc3NDAyMzQzNzUgMjE2LjM2NTEzNjcxODc1MDAyIDM2LjMyOTY4NzVDMjE2LjM2NTEzNjcxODc1MDAyIDMxLjg4NTM1MTU2MjUgMjE4LjY4NzQwMjM0Mzc1MDAyIDI4Ljk2MjUgMjIyLjI5MDkxNzk2ODc1MDAyIDI4Ljk2MjVDMjI1LjY5NDIzODI4MTI1MDAyIDI4Ljk2MjUgMjI4LjAzNjUyMzQzNzUwMDAyIDMxLjU0NTAxOTUzMTI1IDIyOC4wMzY1MjM0Mzc1MDAwMiAzNi4zMjk2ODc1QzIyOC4wMzY1MjM0Mzc1MDAwMiA0MS4wOTQzMzU5Mzc1IDIyNS42OTQyMzgyODEyNTAwMiA0My42NzY4NTU0Njg3NSAyMjIuMjkwOTE3OTY4NzUwMDIgNDMuNjc2ODU1NDY4NzVaTTIzNC44MTQzMzU5Mzc1MDAwMyA1NS4yNjgxNjQwNjI1SDIzOS4wMzg0NTcwMzEyNTAwM1Y0My43MTY4OTQ1MzEyNUgyMzkuMDk4NTE1NjI1MDAwMDNDMjQwLjUxOTkwMjM0Mzc1MDAzIDQ2LjEzOTI1NzgxMjUgMjQyLjc4MjEwOTM3NTAwMDAzIDQ3LjMyMDQxMDE1NjI1IDI0NS41NDQ4MDQ2ODc1MDAwMyA0Ny4zMjA0MTAxNTYyNUMyNTEuMDUwMTc1NzgxMjUwMDMgNDcuMzIwNDEwMTU2MjUgMjU0LjcxMzc1MDAwMDAwMDAzIDQyLjg3NjA3NDIxODc1IDI1NC43MTM3NTAwMDAwMDAwMyAzNi4zMjk2ODc1QzI1NC43MTM3NTAwMDAwMDAwMyAyOS44MDMzMjAzMTI1IDI1MS4wMzAxNTYyNTAwMDAwMyAyNS4zMzg5NjQ4NDM3NSAyNDUuNTY0ODI0MjE4NzUwMDMgMjUuMzM4OTY0ODQzNzVDMjQyLjgyMjE0ODQzNzUwMDAzIDI1LjMzODk2NDg0Mzc1IDI0MC4zNTk3NDYwOTM3NTAwMyAyNi40ODAwNzgxMjUgMjM5LjAxODQzNzUwMDAwMDAzIDI4LjgwMjM0Mzc1SDIzOC45NTgzNzg5MDYyNTAwM1YyNS43NTkzNzVIMjM0LjgxNDMzNTkzNzUwMDAzWk0yNDQuNjgzOTY0ODQzNzUwMDMgNDMuNjc2ODU1NDY4NzVDMjQxLjA4MDQ0OTIxODc1MDAzIDQzLjY3Njg1NTQ2ODc1IDIzOC43NTgxODM1OTM3NTAwMyA0MC43NzQwMjM0Mzc1IDIzOC43NTgxODM1OTM3NTAwMyAzNi4zMjk2ODc1QzIzOC43NTgxODM1OTM3NTAwMyAzMS44ODUzNTE1NjI1IDI0MS4wODA0NDkyMTg3NTAwMyAyOC45NjI1IDI0NC42ODM5NjQ4NDM3NTAwMyAyOC45NjI1QzI0OC4wODcyODUxNTYyNTAwMyAyOC45NjI1IDI1MC40Mjk1NzAzMTI1MDAwMyAzMS41NDUwMTk1MzEyNSAyNTAuNDI5NTcwMzEyNTAwMDMgMzYuMzI5Njg3NUMyNTAuNDI5NTcwMzEyNTAwMDMgNDEuMDk0MzM1OTM3NSAyNDguMDg3Mjg1MTU2MjUwMDMgNDMuNjc2ODU1NDY4NzUgMjQ0LjY4Mzk2NDg0Mzc1MDAzIDQzLjY3Njg1NTQ2ODc1WiIgZmlsbD0iI0YyQTU0MSIvPjwvc3ZnPg==" alt="Alpha app"><div class="t"><b data-t="Revisió de màquina">Revisió de màquina</b><span id="empresa"></span></div>
+<select class="lang" id="lang"><option value="ca">CA</option><option value="es">ES</option><option value="fr">FR</option><option value="en">EN</option></select></header>
+<main id="main"></main>
+<script>
+// Alpha app — pàgina del tècnic (Manteniment del Taller). No envia res a cap servidor:
+// les dades de la màquina venen al QR (darrere del #, que el navegador no envia mai),
+// les revisions es guarden en aquest mòbil i s'envien a l'editor com un codi de text.
+const T = {
+ "Revisió de màquina":["Revisión de máquina","Contrôle machine","Machine check"],
+ "Escaneja amb la càmera el QR que hi ha enganxat a la màquina.":["Escanea con la cámara el QR pegado en la máquina.","Scannez avec l'appareil photo le QR collé sur la machine.","Scan the QR label on the machine with your camera."],
+ "Aquest QR no és vàlid o està incomplet.":["Este QR no es válido o está incompleto.","Ce QR n'est pas valide ou est incomplet.","This QR code is invalid or incomplete."],
+ "Tria la revisió que has fet":["Elige la revisión que has hecho","Choisissez le contrôle effectué","Choose the check you did"],
+ "Cada {n} dies":["Cada {n} días","Tous les {n} jours","Every {n} days"],
+ "Cada dia":["Cada día","Tous les jours","Every day"],
+ "Abans de cada ús":["Antes de cada uso","Avant chaque utilisation","Before each use"],
+ "Data":["Fecha","Date","Date"],
+ "El teu nom":["Tu nombre","Votre nom","Your name"],
+ "Lectures":["Lecturas","Relevés","Readings"],
+ "Revisió feta":["Revisión hecha","Contrôle fait","Check done"],
+ "Observacions":["Observaciones","Observations","Notes"],
+ "Avaria o peça pendent (opcional)":["Avería o pieza pendiente (opcional)","Panne ou pièce en attente (facultatif)","Fault or open item (optional)"],
+ "Urgent":["Urgente","Urgent","Urgent"],
+ "Desar al mòbil":["Guardar en el móvil","Enregistrer sur le téléphone","Save on this phone"],
+ "Tornar":["Volver","Retour","Back"],
+ "Desat. Quan acabis, envia-ho a l'editor.":["Guardado. Cuando acabes, envíalo al editor.","Enregistré. Quand vous avez fini, envoyez-le à l'éditeur.","Saved. When you finish, send it to the editor."],
+ "Pendents d'enviar: {n}":["Pendientes de enviar: {n}","À envoyer : {n}","Waiting to send: {n}"],
+ "Enviar a l'editor":["Enviar al editor","Envoyer à l'éditeur","Send to the editor"],
+ "Ja l'he enviat: buidar la llista":["Ya lo he enviado: vaciar la lista","Déjà envoyé : vider la liste","Already sent: clear the list"],
+ "Envia aquest codi a l'editor (WhatsApp, correu…). L'editor l'enganxa a ⚙ Dades i còpies → Importar revisions del mòbil.":["Envía este código al editor (WhatsApp, correo…). El editor lo pega en ⚙ Datos y copias → Importar revisiones del móvil.","Envoyez ce code à l'éditeur (WhatsApp, e-mail…). L'éditeur le colle dans ⚙ Données et sauvegardes → Importer les contrôles du téléphone.","Send this code to the editor (WhatsApp, email…). The editor pastes it in ⚙ Data and backups → Import checks from phone."],
+ "Codi copiat.":["Código copiado.","Code copié.","Code copied."],
+ "Revisions del mòbil — {e}":["Revisiones del móvil — {e}","Contrôles du téléphone — {e}","Checks from phone — {e}"],
+ "Escriu el teu nom.":["Escribe tu nombre.","Indiquez votre nom.","Enter your name."],
+ "Segur? Les revisions que no hagis enviat es perdran.":["¿Seguro? Las revisiones que no hayas enviado se perderán.","Sûr ? Les contrôles non envoyés seront perdus.","Sure? Checks you have not sent will be lost."],
+ "Les dades es queden en aquest mòbil fins que les envies. No es publica res a internet.":["Los datos se quedan en este móvil hasta que los envías. No se publica nada en internet.","Les données restent sur ce téléphone jusqu'à l'envoi. Rien n'est publié sur internet.","The data stays on this phone until you send it. Nothing is published online."],
+};
+let L = (()=>{ try{ return localStorage.getItem('tecnic-lang') || ''; }catch(e){ return ''; } })();
+function t(s, v){ const i = {es:0,fr:1,en:2}[L]; let r = (i===undefined || !T[s]) ? s : T[s][i]; if(v) Object.keys(v).forEach(k=> r = r.replace('{'+k+'}', v[k])); return r; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function b64u(buf){ let bin=''; buf.forEach(b=> bin += String.fromCharCode(b)); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function unb64u(s){ s = s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length % 4) s += '='; const bin = atob(s); const a = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i] = bin.charCodeAt(i); return a; }
+async function comprimeix(str){
+  const bytes = new TextEncoder().encode(str);
+  if(window.CompressionStream){ try{ const cs = new CompressionStream('deflate-raw'); const w = cs.writable.getWriter(); w.write(bytes); w.close(); return 'z' + b64u(new Uint8Array(await new Response(cs.readable).arrayBuffer())); }catch(e){} }
+  return 'j' + b64u(bytes);
+}
+async function descomprimeix(s){
+  const tipus = s[0], bytes = unb64u(s.slice(1));
+  if(tipus === 'z'){ const ds = new DecompressionStream('deflate-raw'); const w = ds.writable.getWriter(); w.write(bytes); w.close(); return await new Response(ds.readable).text(); }
+  return new TextDecoder().decode(bytes);
+}
+function avui(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function uidc(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function cua(){ try{ return JSON.parse(localStorage.getItem('tecnic-cua')||'[]'); }catch(e){ return []; } }
+function desaCua(c){ try{ localStorage.setItem('tecnic-cua', JSON.stringify(c)); }catch(e){} }
+let M = null, P = null, MSG = '';
+const main = document.getElementById('main');
+function render(){
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-t]').forEach(el=> el.textContent = t(el.dataset.t));
+  document.title = t('Revisió de màquina') + ' — Alpha app';
+  document.getElementById('lang').value = L;
+  document.getElementById('empresa').textContent = M ? (M.e || '') : '';
+  let h = MSG ? `<div class="msg ok">${esc(MSG)}</div>` : '';
+  if(!M){
+    h += `<div class="card"><h2>${esc(t('Revisió de màquina'))}</h2><div class="sub">${esc(t(location.hash.length > 2 ? 'Aquest QR no és vàlid o està incomplet.' : 'Escaneja amb la càmera el QR que hi ha enganxat a la màquina.'))}</div></div>`;
+  } else if(!P){
+    h += `<div class="card"><h2>${esc(M.n)}</h2><div class="sub">${esc(t('Tria la revisió que has fet'))}</div>` +
+      M.p.map((p,i)=>`<button class="prog" data-p="${i}">${esc(p[1])}<small>${esc(p[3] < 1 ? t('Abans de cada ús') : (p[3] === 1 ? t('Cada dia') : t('Cada {n} dies',{n:p[3]})))}</small></button>`).join('') + `</div>`;
+  } else {
+    const nom = (()=>{ try{ return localStorage.getItem('tecnic-nom')||''; }catch(e){ return ''; } })();
+    h += `<div class="card"><h2>${esc(M.n)}</h2><div class="sub">${esc(P[1])}</div>
+      <label>${esc(t('Data'))}</label><input type="date" id="f-data" value="${avui()}">
+      <label>${esc(t('El teu nom'))}</label><input id="f-nom" value="${esc(nom)}" autocomplete="name">
+      ${(P[2]||[]).length ? `<label>${esc(t('Lectures'))}</label>` + P[2].map((c,i)=>`<div class="hint">${esc(c[1])}${c[2] ? ' ('+esc(c[2])+')' : ''}</div><input data-l="${i}" inputmode="decimal">`).join('') : ''}
+      <div class="row" style="margin-top:14px;"><input type="checkbox" id="f-fet" checked> <span>${esc(t('Revisió feta'))}</span></div>
+      <label>${esc(t('Observacions'))}</label><textarea id="f-obs"></textarea>
+      <label>${esc(t('Avaria o peça pendent (opcional)'))}</label><input id="f-peca">
+      <div class="row" style="margin-top:6px;"><input type="checkbox" id="f-urg"> <span>${esc(t('Urgent'))}</span></div>
+      <button class="btn amber" id="b-desa">${esc(t('Desar al mòbil'))}</button>
+      <button class="btn ghost" id="b-torna">${esc(t('Tornar'))}</button></div>`;
+  }
+  const c = cua();
+  if(c.length){
+    h += `<div class="card"><b>${esc(t('Pendents d\'enviar: {n}',{n:c.length}))}</b><ul class="cua">` +
+      c.map(r=>`<li>${esc(r.d)} · ${esc(r.mn)} · ${esc(r.pn)}</li>`).join('') + `</ul>
+      <button class="btn green" id="b-envia">${esc(t('Enviar a l\'editor'))}</button>
+      <div class="hint">${esc(t('Envia aquest codi a l\'editor (WhatsApp, correu…). L\'editor l\'enganxa a ⚙ Dades i còpies → Importar revisions del mòbil.'))}</div>
+      <div id="codi"></div>
+      <button class="btn ghost" id="b-buida">${esc(t('Ja l\'he enviat: buidar la llista'))}</button></div>`;
+  }
+  h += `<div class="hint" style="text-align:center;margin:14px 0;">${esc(t('Les dades es queden en aquest mòbil fins que les envies. No es publica res a internet.'))}</div>`;
+  main.innerHTML = h;
+  main.querySelectorAll('[data-p]').forEach(b=> b.onclick = ()=>{ P = M.p[+b.dataset.p]; MSG=''; render(); window.scrollTo(0,0); });
+  const bt = document.getElementById('b-torna'); if(bt) bt.onclick = ()=>{ P = null; render(); };
+  const bd = document.getElementById('b-desa'); if(bd) bd.onclick = ()=>{
+    const nom = document.getElementById('f-nom').value.trim();
+    if(!nom){ alert(t('Escriu el teu nom.')); return; }
+    try{ localStorage.setItem('tecnic-nom', nom); }catch(e){}
+    const v = {}; main.querySelectorAll('[data-l]').forEach(inp=>{ const x = inp.value.trim(); if(x) v[P[2][+inp.dataset.l][0]] = x; });
+    const r = { id: uidc(), i: M.i, mn: M.n, c: P[0], pn: P[1], d: document.getElementById('f-data').value || avui(), o: nom, v,
+      f: document.getElementById('f-fet').checked, ob: document.getElementById('f-obs').value.trim(), pc: document.getElementById('f-peca').value.trim(), u: document.getElementById('f-urg').checked, e: M.e };
+    const c = cua(); c.push(r); desaCua(c); P = null; MSG = t('Desat. Quan acabis, envia-ho a l\'editor.'); render(); window.scrollTo(0,0);
+  };
+  const be = document.getElementById('b-envia'); if(be) be.onclick = async ()=>{
+    const codi = 'ATREV1:' + await comprimeix(JSON.stringify(cua()));
+    document.getElementById('codi').innerHTML = `<code>${esc(codi)}</code>`;
+    const titol = t('Revisions del mòbil — {e}', {e: (M && M.e) || ''});
+    if(navigator.share){ try{ await navigator.share({ title: titol, text: codi }); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
+    try{ await navigator.clipboard.writeText(codi); alert(t('Codi copiat.')); }catch(e){ location.href = 'mailto:?subject=' + encodeURIComponent(titol) + '&body=' + encodeURIComponent(codi); }
+  };
+  const bb = document.getElementById('b-buida'); if(bb) bb.onclick = ()=>{ if(confirm(t('Segur? Les revisions que no hagis enviat es perdran.'))){ desaCua([]); MSG=''; render(); } };
+}
+document.getElementById('lang').onchange = e=>{ L = e.target.value; try{ localStorage.setItem('tecnic-lang', L); }catch(x){} render(); };
+async function llegeixHash(){
+  M = null; P = null;
+  const h = location.hash.slice(1);
+  if(h){ try{ const d = JSON.parse(await descomprimeix(h)); if(d && d.v === 1 && d.i && Array.isArray(d.p)) M = d; }catch(e){ M = null; } }
+  if(!L){ const n = String((M && M.l) || navigator.language || 'ca').slice(0,2); L = ['ca','es','fr','en'].includes(n) ? n : 'en'; }
+  render();
+}
+window.addEventListener('hashchange', llegeixHash);
+llegeixHash();
+</script>
+</body>
+</html>
